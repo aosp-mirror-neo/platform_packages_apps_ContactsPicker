@@ -174,7 +174,7 @@ class ContactTest {
                 ContactTestDataFactory.createDisplayNameContact(123, "123 Contact")
                     .getDisplayNameInitialLetter()
             )
-            .isNull()
+            .isEqualTo('?')
     }
 
     @Test
@@ -183,7 +183,7 @@ class ContactTest {
                 ContactTestDataFactory.createDisplayNameContact(1, "#hashtag")
                     .getDisplayNameInitialLetter()
             )
-            .isNull()
+            .isEqualTo('?')
     }
 
     @Test
@@ -192,6 +192,6 @@ class ContactTest {
                 ContactTestDataFactory.createDisplayNameContact(1, "😊")
                     .getDisplayNameInitialLetter()
             )
-            .isNull()
+            .isEqualTo('?')
     }
 }

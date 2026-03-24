@@ -64,8 +64,7 @@ sealed class Contact {
         return if (firstChar?.isLetter() == true) {
             firstChar.uppercaseChar()
         } else {
-            // TODO(b/462037670): improve grouping of non-letter characters
-            null
+            '?'
         }
     }
 }
