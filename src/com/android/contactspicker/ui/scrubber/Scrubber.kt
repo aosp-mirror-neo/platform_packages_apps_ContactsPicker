@@ -86,7 +86,7 @@ fun Scrubber(
         modifier = modifier,
     ) { measurables: List<Measurable>, constraints: Constraints ->
         require(measurables.size == 1) { "Scrubber Layout must have exactly one child." }
-        val handleConstraints = constraints.copy(minHeight = 0)
+        val handleConstraints = constraints.copy(minWidth = 0, minHeight = 0)
         val placeableHandle = measurables.first().measure(handleConstraints)
 
         containerHeightPx = constraints.maxHeight
@@ -100,10 +100,9 @@ fun Scrubber(
             (draggableHeightPx * scrubberState.verticalOffsetFraction)
                 .roundToInt()
                 .coerceIn(0, draggableHeightPx)
-        val xOffset = (constraints.maxWidth - handleWidthPx)
 
-        layout(constraints.maxWidth, constraints.maxHeight) {
-            placeableHandle.placeRelative(x = xOffset, y = yOffset)
+        layout(handleWidthPx, constraints.maxHeight) {
+            placeableHandle.placeRelative(x = 0, y = yOffset)
         }
     }
 }

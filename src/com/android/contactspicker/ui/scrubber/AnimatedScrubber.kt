@@ -16,12 +16,10 @@
 package com.android.contactspicker.ui.scrubber
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.FastOutLinearInEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,12 +27,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import kotlinx.coroutines.delay
 
 /** The duration of inactivity in milliseconds before the scrubber automatically hides. */
 internal const val SCRUBBER_VISIBILITY_TIMEOUT_MILLIS: Long = 3000L
-private const val ENTER_ANIMATION_DURATION_MILLIS: Int = 400
-private const val EXIT_ANIMATION_DURATION_MILLIS: Int = 200
 
 /**
  * A composable that wraps the [Scrubber] to provide visibility control with animations.
@@ -68,24 +67,23 @@ fun AnimatedScrubber(
         }
     }
 
-    // TODO(b/464435978): Validate Scrubber animation with UX
+    val motionScheme = MaterialTheme.motionScheme
+    val layoutDirection = LocalLayoutDirection.current
     AnimatedVisibility(
         visible = isVisible,
         enter =
-            fadeIn(
-                animationSpec =
-                    tween(
-                        durationMillis = ENTER_ANIMATION_DURATION_MILLIS,
-                        easing = LinearOutSlowInEasing,
-                    )
+            slideInHorizontally(
+                initialOffsetX = { width ->
+                    if (layoutDirection == LayoutDirection.Ltr) width else -width
+                },
+                animationSpec = motionScheme.fastEffectsSpec<IntOffset>(),
             ),
         exit =
-            fadeOut(
-                animationSpec =
-                    tween(
-                        durationMillis = EXIT_ANIMATION_DURATION_MILLIS,
-                        easing = FastOutLinearInEasing,
-                    )
+            slideOutHorizontally(
+                targetOffsetX = { width ->
+                    if (layoutDirection == LayoutDirection.Ltr) width else -width
+                },
+                animationSpec = motionScheme.fastEffectsSpec<IntOffset>(),
             ),
         modifier = modifier,
     ) {

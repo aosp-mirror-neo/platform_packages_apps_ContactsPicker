@@ -131,6 +131,7 @@ fun ContactsPickerBody(
                 scrubberController.scrubberState,
                 listState,
                 Modifier.fillMaxHeight()
+                    .align(Alignment.CenterEnd)
                     .padding(
                         bottom =
                             WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
