@@ -15,6 +15,9 @@
  */
 package com.android.contactspicker.ui.scrubber
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -23,6 +26,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
@@ -33,7 +38,6 @@ import com.android.contactspicker.data.model.SectionKey
 import com.android.contactspicker.ui.SectionDisplay
 import com.android.contactspicker.ui.getSectionDisplay
 
-// TODO(b/468919056): Add FadeIn/FadeOut animation for ScrubberLabel
 /**
  * Displays a label that shows the current section key during fast scrolling.
  *
@@ -46,18 +50,37 @@ import com.android.contactspicker.ui.getSectionDisplay
  */
 @Composable
 fun ScrubberLabel(sectionKey: SectionKey?) {
+    /**
+     * Remembers the last non-null section key to ensure that the label content (e.g., the last
+     * character) remains visible during the fade-out animation when the user releases the scrubber.
+     * Without this, the content would disappear abruptly while the container is still animating.
+     */
+    val lastKnownKeyState = remember { mutableStateOf(sectionKey) }
     if (sectionKey != null) {
-        Surface(
-            shape = MaterialTheme.shapes.extraLarge,
-            color = MaterialTheme.colorScheme.surfaceContainerLowest,
-            modifier = Modifier.testTag(SCRUBBER_LABEL_TEST_TAG),
-            shadowElevation = 4.dp,
-        ) {
-            Box(
-                modifier = Modifier.padding(horizontal = 40.dp, vertical = 10.dp),
-                contentAlignment = Alignment.Center,
+        lastKnownKeyState.value = sectionKey
+    }
+    val lastKnownKey = lastKnownKeyState.value
+
+    val motionScheme = MaterialTheme.motionScheme
+
+    AnimatedVisibility(
+        visible = sectionKey != null,
+        enter = fadeIn(animationSpec = motionScheme.fastEffectsSpec<Float>()),
+        exit = fadeOut(animationSpec = motionScheme.fastEffectsSpec<Float>()),
+        modifier = Modifier.testTag(SCRUBBER_LABEL_TEST_TAG),
+    ) {
+        if (lastKnownKey != null) {
+            Surface(
+                shape = MaterialTheme.shapes.extraLarge,
+                color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                shadowElevation = 4.dp,
             ) {
-                ScrubberContent(targetKey = sectionKey)
+                Box(
+                    modifier = Modifier.padding(horizontal = 40.dp, vertical = 10.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    ScrubberContent(targetKey = lastKnownKey)
+                }
             }
         }
     }
