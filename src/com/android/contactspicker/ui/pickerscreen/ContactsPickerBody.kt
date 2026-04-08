@@ -56,8 +56,10 @@ import kotlinx.coroutines.flow.collectLatest
 const val CONTACTS_LIST_TEST_TAG = "contacts_list"
 const val MIN_CONTACTS_COUNT_FOR_SCRUBBER_ACTIVATION = 50
 
-// SelectionBottomBar height (56dp) + bottom padding (24dp) + clearance (16dp)
-private val SELECTION_BAR_HEIGHT_SPACE = 96.dp
+// SelectionBottomBar height (56dp) + bottom padding above nav bar (8dp)
+private val SELECTION_BAR_VISIBLE_HEIGHT = 64.dp
+private val LIST_CLEARANCE_PADDING = 16.dp
+private val SCRUBBER_CLEARANCE_PADDING = 8.dp
 
 /**
  * Displays the main content of the contact picker, including a privacy banner and a vertically
@@ -128,7 +130,13 @@ fun ContactsPickerBody(
             AnimatedScrubber(
                 scrubberController.scrubberState,
                 listState,
-                Modifier.fillMaxHeight(),
+                Modifier.fillMaxHeight()
+                    .padding(
+                        bottom =
+                            WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
+                                SCRUBBER_CLEARANCE_PADDING +
+                                SELECTION_BAR_VISIBLE_HEIGHT
+                    ),
                 label = { ScrubberLabel(scrubberController.labelSectionKey) },
             )
         }
@@ -153,10 +161,15 @@ private fun ContactsList(
     val layoutDirection = LocalLayoutDirection.current
     val navBarsPadding = WindowInsets.navigationBars.asPaddingValues()
 
-    // Calculate the total bottom padding: System Bars + Selection Bar (if visible)
+    // Calculate the total bottom padding: System Bars + Selection Bar (if visible) + list clearance
     val extraBottomPadding by
         animateDpAsState(
-            targetValue = if (selectedContacts.isNotEmpty()) SELECTION_BAR_HEIGHT_SPACE else 0.dp,
+            targetValue =
+                if (selectedContacts.isNotEmpty()) {
+                    SELECTION_BAR_VISIBLE_HEIGHT + LIST_CLEARANCE_PADDING
+                } else {
+                    0.dp
+                },
             label = "SelectionBarBottomPadding",
         )
     val totalBottomPadding = navBarsPadding.calculateBottomPadding() + extraBottomPadding
