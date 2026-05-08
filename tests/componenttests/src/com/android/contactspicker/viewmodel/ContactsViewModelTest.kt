@@ -251,6 +251,28 @@ class ContactsViewModelTest {
     }
 
     @Test
+    fun handleIntent_actionPickContacts_lowSdk_returnsTrue() = runTest {
+        val extras =
+            Bundle().apply {
+                putStringArrayList(
+                    ContactsPickerSessionContract.EXTRA_PICK_CONTACTS_REQUESTED_DATA_FIELDS,
+                    arrayListOf(Phone.CONTENT_ITEM_TYPE),
+                )
+            }
+        val result =
+            viewModel.handleIntent(
+                intentAction = ContactsPickerSessionContract.ACTION_PICK_CONTACTS,
+                intentType = null,
+                intentExtras = extras,
+                callingAppName = TEST_APP_NAME,
+                callingPackageName = TEST_PACKAGE_NAME,
+                callingAppUid = TEST_CALLING_UID,
+                callingAppTargetSdk = ACTION_PICK_TAKEOVER_TARGET_SDK_THRESHOLD - 1,
+            )
+        assertThat(result).isTrue()
+    }
+
+    @Test
     @RequiresFlagsDisabled(FLAG_ENABLE_ACTION_PICK_TAKEOVER_IN_DROIDFOOD)
     fun handleIntent_lowSdk_logsSessionForwarded() = runTest {
         val result =

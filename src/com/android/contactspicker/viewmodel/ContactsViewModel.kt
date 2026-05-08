@@ -234,7 +234,13 @@ constructor(
                     matchAllRequestedMimeTypes = result.matchAllRequestedMimeTypes,
                 )
 
-                if (!shouldHandleIntent(callingAppTargetSdk, useSystemContactsPicker)) {
+                if (
+                    !shouldHandleIntent(
+                        result.pickerAction,
+                        callingAppTargetSdk,
+                        useSystemContactsPicker,
+                    )
+                ) {
                     contactsPickerLogger.logContactsPickerSessionForwarded()
                     return false
                 }
@@ -274,9 +280,17 @@ constructor(
         }
     }
 
-    /** Returns true if the intent is eligible for internal handling based on SDK and flags. */
-    private fun shouldHandleIntent(targetSdk: Int, useSystemContactsPicker: Boolean): Boolean {
-        return targetSdk >= ACTION_PICK_TAKEOVER_TARGET_SDK_THRESHOLD ||
+    /**
+     * Returns true if the intent is eligible for internal handling based on intentAction, SDK and
+     * flags.
+     */
+    private fun shouldHandleIntent(
+        pickerIntentAction: ContactsPickerAction,
+        targetSdk: Int,
+        useSystemContactsPicker: Boolean,
+    ): Boolean {
+        return pickerIntentAction == ContactsPickerAction.ACTION_PICK_CONTACTS ||
+            targetSdk >= ACTION_PICK_TAKEOVER_TARGET_SDK_THRESHOLD ||
             useSystemContactsPicker ||
             Flags.enableActionPickTakeoverInDroidfood()
     }
