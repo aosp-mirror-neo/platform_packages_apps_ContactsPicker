@@ -18,13 +18,13 @@ package com.android.contactspicker.ui.pickerscreen
 
 import android.content.Context
 import android.content.flags.Flags
-import android.platform.test.annotations.RequiresFlagsDisabled
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.CheckFlagsRule
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.collection.MutableLongObjectMap
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
@@ -75,7 +75,6 @@ class ContactsPickerBodyTest {
         }
 
     @Test
-    @RequiresFlagsDisabled(com.android.contactspicker.Flags.FLAG_ENABLE_CONTACT_GROUPING_USING_CP2)
     fun contactsList_displaysHeadersAndContacts() {
         val contacts = ContactTestDataFactory.GENERIC_DISPLAY_NAME_CONTACT_LIST
 
@@ -94,13 +93,10 @@ class ContactsPickerBodyTest {
         }
 
         contacts.forEach { contact ->
-            val displayName = contact.displayName
-            val initial = contact.getDisplayNameInitialLetter().toString()
-            composeTestRule
-                .onNode(hasTestTag(CONTACTS_LIST_SECTION_HEADER_TEST_TAG) and hasText(initial))
-                .assertIsDisplayed()
+            val initial = contact.displayName.first().toString()
+            onSectionHeader(initial).assertIsDisplayed()
 
-            composeTestRule.onNodeWithText(displayName).assertIsDisplayed()
+            composeTestRule.onNodeWithText(contact.displayName).assertIsDisplayed()
 
             composeTestRule
                 .onNode(
@@ -195,96 +191,6 @@ class ContactsPickerBodyTest {
 
         val favoritesHeader = context.getString(R.string.contacts_picker_favorites_header)
         composeTestRule.onNodeWithText(favoritesHeader).assertDoesNotExist()
-    }
-
-    @Test
-    @RequiresFlagsDisabled(com.android.contactspicker.Flags.FLAG_ENABLE_CONTACT_GROUPING_USING_CP2)
-    fun contactsPickerBody_withSpecialCharacterDisplayName_displaysEmojiHeader() {
-        val regularContact = ContactTestDataFactory.GENERIC_DISPLAY_NAME_CONTACT
-        val contacts =
-            listOf(
-                // Contacts that should be under an icon
-                ContactTestDataFactory.createDisplayNameContact(
-                    id = 111,
-                    displayName = "#Favorite Contact",
-                ),
-                // Emoji ":D" for the display name
-                ContactTestDataFactory.createDisplayNameContact(
-                    id = 123,
-                    displayName = "\uD83D\uDE00",
-                ),
-
-                // Contact that should be under letters
-                regularContact,
-            )
-
-        setContentWithContactsPickerBody(contacts)
-
-        composeTestRule
-            .onNodeWithContentDescription(
-                context.getString(R.string.emoji_header_icon_content_description),
-                useUnmergedTree = true,
-            )
-            .assertIsDisplayed()
-        composeTestRule
-            .onNode(
-                hasTestTag(CONTACTS_LIST_SECTION_HEADER_TEST_TAG) and
-                    hasText(regularContact.displayName.first().toString())
-            )
-            .assertIsDisplayed()
-    }
-
-    @Test
-    fun contactsPickerBody_noSpecialCharacterDisplayName_doesNotDisplayEmojiHeader() {
-        setContentWithContactsPickerBody(
-            listOf(ContactTestDataFactory.GENERIC_DISPLAY_NAME_CONTACT)
-        )
-
-        composeTestRule
-            .onNodeWithContentDescription(
-                context.getString(R.string.emoji_header_icon_content_description),
-                useUnmergedTree = true,
-            )
-            .assertDoesNotExist()
-    }
-
-    @Test
-    @RequiresFlagsDisabled(com.android.contactspicker.Flags.FLAG_ENABLE_CONTACT_GROUPING_USING_CP2)
-    fun contactsList_rendersSections_inCorrectOrder() {
-        val favContact =
-            ContactTestDataFactory.createDisplayNameContact(
-                id = 1,
-                displayName = "Alice",
-                isFavorite = true,
-            )
-        val emojiContact =
-            ContactTestDataFactory.createDisplayNameContact(id = 2, displayName = "#Symbol")
-        val letterContact =
-            ContactTestDataFactory.createDisplayNameContact(id = 3, displayName = "Bob")
-
-        setContentWithContactsPickerBody(listOf(favContact, emojiContact, letterContact))
-
-        val favStickyHeaderTitle = context.getString(R.string.contacts_picker_favorites_header)
-        val emojiDesc = context.getString(R.string.emoji_header_icon_content_description)
-        val letterHeader = "B" // Initial for Bob
-
-        val favBounds =
-            composeTestRule.onNodeWithText(favStickyHeaderTitle).fetchSemanticsNode().boundsInRoot
-
-        val emojiBounds =
-            composeTestRule
-                .onNodeWithContentDescription(emojiDesc, useUnmergedTree = true)
-                .fetchSemanticsNode()
-                .boundsInRoot
-
-        val letterBounds =
-            composeTestRule
-                .onNode(hasTestTag(CONTACTS_LIST_SECTION_HEADER_TEST_TAG) and hasText(letterHeader))
-                .fetchSemanticsNode()
-                .boundsInRoot
-
-        assertThat(favBounds.top).isLessThan(emojiBounds.top)
-        assertThat(emojiBounds.top).isLessThan(letterBounds.top)
     }
 
     @Test
@@ -571,6 +477,67 @@ class ContactsPickerBodyTest {
         assertThat(itemBoundsAfter.top).isEqualTo(itemBoundsBefore.top)
     }
 
+    @Test
+    fun contactsPickerBody_contactsGroupedInEllipse_displaysEmojiHeader() {
+        val contactStartingWithLetter = ContactTestDataFactory.GENERIC_DISPLAY_NAME_CONTACT
+        val contacts =
+            listOf(
+                // Contact grouped in Ellipse
+                ContactTestDataFactory.createDisplayNameContact(
+                    id = 111,
+                    displayName = "#Favorite Contact",
+                ),
+                // Contact grouped in Ellipse
+                ContactTestDataFactory.createDisplayNameContact(
+                    id = 123,
+                    displayName = "\uD83D\uDE00",
+                ),
+
+                // Contact that should be under letters
+                contactStartingWithLetter,
+            )
+
+        setContentWithContactsPickerBody(contacts)
+
+        onEmojiHeader().assertIsDisplayed()
+        onSectionHeader(contactStartingWithLetter.displayName.first().toString())
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun contactsPickerBody_noContactsInEllipseGroup_doesNotDisplayEmojiHeader() {
+        setContentWithContactsPickerBody(
+            listOf(ContactTestDataFactory.GENERIC_DISPLAY_NAME_CONTACT)
+        )
+
+        onEmojiHeader().assertDoesNotExist()
+    }
+
+    @Test
+    fun contactsList_rendersSections_inCorrectOrder() {
+        val favContact =
+            ContactTestDataFactory.createDisplayNameContact(
+                id = 1,
+                displayName = "Alice",
+                isFavorite = true,
+            )
+        val ellipseContact =
+            ContactTestDataFactory.createDisplayNameContact(id = 2, displayName = "#Symbol")
+        val letterContact =
+            ContactTestDataFactory.createDisplayNameContact(id = 3, displayName = "Bob")
+
+        setContentWithContactsPickerBody(listOf(favContact, ellipseContact, letterContact))
+
+        val favHeader =
+            composeTestRule.onNodeWithText(
+                context.getString(R.string.contacts_picker_favorites_header)
+            )
+        val ellipseHeader = onEmojiHeader()
+        val letterHeader = onSectionHeader(letterContact.displayName.first().toString())
+
+        assertVerticalOrder(favHeader, ellipseHeader, letterHeader)
+    }
+
     private fun setContentWithContactsPickerBody(contacts: List<Contact>) {
         composeTestRule.setContent {
             ContactsPickerBody(
@@ -584,6 +551,23 @@ class ContactsPickerBodyTest {
                 onToggleEntrySelection = EMPTY_ON_TOGGLE_ENTRY_SELECTION_CALLBACK,
                 callingAppName = null,
             )
+        }
+    }
+
+    private fun onEmojiHeader(): SemanticsNodeInteraction =
+        composeTestRule.onNodeWithContentDescription(
+            context.getString(R.string.emoji_header_icon_content_description),
+            useUnmergedTree = true,
+        )
+
+    private fun onSectionHeader(text: String): SemanticsNodeInteraction =
+        composeTestRule.onNode(hasTestTag(CONTACTS_LIST_SECTION_HEADER_TEST_TAG) and hasText(text))
+
+    private fun assertVerticalOrder(vararg nodes: SemanticsNodeInteraction) {
+        nodes.toList().zipWithNext().forEach { (top, bottom) ->
+            val topBounds = top.fetchSemanticsNode().boundsInRoot
+            val bottomBounds = bottom.fetchSemanticsNode().boundsInRoot
+            assertThat(topBounds.top).isLessThan(bottomBounds.top)
         }
     }
 

@@ -15,6 +15,12 @@
  */
 package com.android.contactspicker.data.model
 
+/**
+ * The default header symbol used by Contacts Provider (CP2) for contacts whose display names start
+ * with non-alphanumeric characters.
+ */
+const val ELLIPSE_HEADER_SYMBOL = "\u2026"
+
 /** A sealed class to represent the key for each section of the contacts list. */
 sealed interface SectionKey {
 
@@ -26,54 +32,10 @@ sealed interface SectionKey {
         override val uniqueId = "fav"
     }
 
-    /**
-     * Represents the emoji section of the contacts list and holds contacts starting with an emoji
-     * or special characters. Comes after the favorite section and before any letter section.
-     */
-    data object EmojiSection : SectionKey {
-        override val uniqueId = "emoji"
-    }
-
-    /** Represents a section of the contacts list that starts with a given letter. */
-    @JvmInline
-    value class LetterKey(val letter: Char) : SectionKey {
-        override val uniqueId
-            get() = "letter_$letter"
-    }
-
     /** Represents a section of the contacts list with a string header. */
     @JvmInline
     value class StringKey(val header: String) : SectionKey {
         override val uniqueId
             get() = "string_$header"
-    }
-
-    // TODO(b/491763328): Remove COMPARATOR during enable_contact_grouping_using_cp2 flag cleanup
-    companion object {
-        val COMPARATOR =
-            Comparator<SectionKey> { k1, k2 ->
-                if (k1 is StringKey || k2 is StringKey) {
-                    throw IllegalArgumentException("StringKey is not supported in COMPARATOR")
-                }
-                if (k1 == k2) return@Comparator 0
-                val p1 = k1.toPriority()
-                val p2 = k2.toPriority()
-                if (p1 != p2) {
-                    p1 - p2
-                } else if (k1 is LetterKey && k2 is LetterKey) {
-                    k1.letter.compareTo(k2.letter)
-                } else {
-                    0
-                }
-            }
-
-        private fun SectionKey.toPriority(): Int =
-            when (this) {
-                is FavoriteSection -> 0
-                is EmojiSection -> 1
-                is LetterKey -> 2
-                is StringKey ->
-                    throw IllegalArgumentException("StringKey does not have a defined priority")
-            }
     }
 }

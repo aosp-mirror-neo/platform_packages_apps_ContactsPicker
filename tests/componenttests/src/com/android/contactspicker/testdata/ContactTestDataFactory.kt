@@ -17,8 +17,10 @@
 package com.android.contactspicker.testdata
 
 import android.provider.ContactsContract
+import androidx.collection.mutableLongObjectMapOf
 import com.android.contactspicker.data.model.Contact
 import com.android.contactspicker.data.model.DisplayNameContact
+import com.android.contactspicker.data.model.ELLIPSE_HEADER_SYMBOL
 import com.android.contactspicker.data.model.EmailContact
 import com.android.contactspicker.data.model.EmailEntry
 import com.android.contactspicker.data.model.PhoneContact
@@ -171,10 +173,28 @@ object ContactTestDataFactory {
         }
     }
 
-    fun groupContactsForTest(
-        contacts: List<Contact>,
-        metadata: ContactGroupingMetadata = ContactGroupingMetadata.EMPTY,
-    ): Map<SectionKey, List<Contact>> {
+    fun groupContactsForTest(contacts: List<Contact>): Map<SectionKey, List<Contact>> {
+        val metadata = createContactGroupingMetadataForTest(contacts)
         return ContactsGrouper(contacts, metadata).availableContactsGroups
+    }
+
+    /**
+     * Creates a default [ContactGroupingMetadata] for the provided [contacts], mimicking Contacts
+     * Provider (CP2) grouping logic: uppercase initial letter for alphabets, '#' for digits, and
+     * [ELLIPSE_HEADER_SYMBOL] for all other characters.
+     */
+    fun createContactGroupingMetadataForTest(contacts: List<Contact>): ContactGroupingMetadata {
+        val map = mutableLongObjectMapOf<String>()
+        contacts.forEach { contact ->
+            val initial = contact.displayName.firstOrNull()
+            val header =
+                when {
+                    initial?.isLetter() == true -> initial.uppercaseChar().toString()
+                    initial?.isDigit() == true -> "#"
+                    else -> ELLIPSE_HEADER_SYMBOL
+                }
+            map.put(contact.id, header)
+        }
+        return ContactGroupingMetadata(map)
     }
 }

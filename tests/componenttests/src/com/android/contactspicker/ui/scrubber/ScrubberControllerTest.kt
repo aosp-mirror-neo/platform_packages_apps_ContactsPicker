@@ -19,15 +19,19 @@ import android.content.flags.Flags
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.CheckFlagsRule
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Mood
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.android.contactspicker.data.model.Contact
+import com.android.contactspicker.data.model.ELLIPSE_HEADER_SYMBOL
 import com.android.contactspicker.data.model.SectionKey
-import com.android.contactspicker.data.model.SectionKey.EmojiSection
 import com.android.contactspicker.data.model.SectionKey.FavoriteSection
-import com.android.contactspicker.data.model.SectionKey.LetterKey
+import com.android.contactspicker.data.model.SectionKey.StringKey
 import com.android.contactspicker.testdata.ContactTestDataFactory
+import com.android.contactspicker.ui.SectionDisplay
+import com.android.contactspicker.ui.getSectionDisplay
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
@@ -66,7 +70,7 @@ class ScrubberControllerTest {
     fun scrubberDrag_emitsScrollRequest_atFullDrag() {
         val contacts = ContactTestDataFactory.createContactList(25)
         val contactSections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(SectionKey.COMPARATOR, LetterKey('A') to contacts)
+            linkedMapOf(StringKey("A") to contacts)
         setContent(contactSections)
 
         performScrubberDrag(dragFraction = 1.0f)
@@ -78,7 +82,7 @@ class ScrubberControllerTest {
     fun scrubberDrag_emitsScrollRequest_atHalfwayDrag() {
         val contacts = ContactTestDataFactory.createContactList(25)
         val contactSections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(SectionKey.COMPARATOR, LetterKey('A') to contacts)
+            linkedMapOf(StringKey("A") to contacts)
         setContent(contactSections)
 
         performScrubberDrag(dragFraction = 0.5f)
@@ -90,7 +94,7 @@ class ScrubberControllerTest {
     fun updateVerticalOffsetFraction_updatesScrubberState() {
         val contacts = ContactTestDataFactory.createContactList(25)
         val contactSections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(SectionKey.COMPARATOR, LetterKey('A') to contacts)
+            linkedMapOf(StringKey("A") to contacts)
         setContent(contactSections)
 
         composeTestRule.runOnUiThread {
@@ -105,7 +109,7 @@ class ScrubberControllerTest {
     fun updateVerticalOffsetFraction_doesNotUpdateScrubber_whenDragging() {
         val contacts = ContactTestDataFactory.createContactList(25)
         val contactSections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(SectionKey.COMPARATOR, LetterKey('A') to contacts)
+            linkedMapOf(StringKey("A") to contacts)
         setContent(contactSections)
 
         // 1. Position Scrubber to Top and set Dragging = true
@@ -123,7 +127,7 @@ class ScrubberControllerTest {
 
     @Test
     fun isListScrollEnabledForUser_isTrue_whenNotDragging() {
-        setContent(sortedMapOf(SectionKey.COMPARATOR))
+        setContent(emptyMap())
         composeTestRule.runOnUiThread { controller.scrubberState.setDragging(false) }
 
         assertThat(controller.isListScrollEnabledForUser).isTrue()
@@ -131,15 +135,15 @@ class ScrubberControllerTest {
 
     @Test
     fun isListScrollEnabledForUser_isFalse_whenDragging() {
-        setContent(sortedMapOf(SectionKey.COMPARATOR))
+        setContent(emptyMap())
         composeTestRule.runOnUiThread { controller.scrubberState.setDragging(true) }
 
         assertThat(controller.isListScrollEnabledForUser).isFalse()
     }
 
     @Test
-    fun labelSectionKey_isNull_whenNotDragging() {
-        setContent(sortedMapOf(SectionKey.COMPARATOR))
+    fun scrubberLabel_isNull_whenNotDragging() {
+        setContent(emptyMap())
         composeTestRule.runOnUiThread { controller.scrubberState.setDragging(false) }
         composeTestRule.waitForIdle()
 
@@ -147,7 +151,7 @@ class ScrubberControllerTest {
     }
 
     @Test
-    fun labelSectionKey_showsFavoriteIcon_whenDraggingOverFavorites() {
+    fun scrubberLabel_showsFavoriteIcon_whenDraggingOverFavorites() {
         val favoriteContact =
             ContactTestDataFactory.createDisplayNameContact(
                 id = 1,
@@ -157,10 +161,9 @@ class ScrubberControllerTest {
         val regularContact =
             ContactTestDataFactory.createDisplayNameContact(id = 2, displayName = "Reg")
         val contactSections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(
-                SectionKey.COMPARATOR,
+            linkedMapOf(
                 FavoriteSection to listOf(favoriteContact),
-                LetterKey('R') to listOf(regularContact),
+                StringKey("R") to listOf(regularContact),
             )
         setContent(contactSections)
 
@@ -171,30 +174,40 @@ class ScrubberControllerTest {
     }
 
     @Test
-    fun labelSectionKey_showsLetter_whenDraggingOverLetterContact() {
+    fun scrubberLabel_showsLetter_whenDraggingOverLetterContact() {
         val contactA =
             ContactTestDataFactory.createDisplayNameContact(id = 1, displayName = "Alice")
         val contactSections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(SectionKey.COMPARATOR, LetterKey('A') to listOf(contactA))
+            linkedMapOf(StringKey("A") to listOf(contactA))
         setContent(contactSections)
 
         startScrubberDragAt(0.0f)
 
         val label = controller.labelSectionKey
-        assertThat((label as LetterKey).letter).isEqualTo('A')
+        assertThat((label as StringKey).header).isEqualTo("A")
     }
 
     @Test
-    fun labelSectionKey_showsEmojiIcon_whenDraggingOverNonLetterContact() {
-        val emojiContact =
-            ContactTestDataFactory.createDisplayNameContact(id = 1, displayName = "#Hash")
+    fun labelSectionKey_showsEmojiIcon_whenDraggingOverEllipseGroupedContact() {
         val contactSections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(SectionKey.COMPARATOR, EmojiSection to listOf(emojiContact))
-        setContent(contactSections)
+            linkedMapOf(
+                StringKey(ELLIPSE_HEADER_SYMBOL) to
+                    listOf(ContactTestDataFactory.GENERIC_DISPLAY_NAME_CONTACT)
+            )
+        var sectionDisplay: SectionDisplay? = null
+        composeTestRule.setContent {
+            controller =
+                rememberScrubberController(
+                    contactSections = contactSections,
+                    showPrivacyBanner = false,
+                )
+            sectionDisplay = controller.labelSectionKey?.getSectionDisplay()
+        }
 
         startScrubberDragAt(0.0f)
 
-        assertThat(controller.labelSectionKey).isEqualTo(EmojiSection)
+        assertThat(sectionDisplay).isInstanceOf(SectionDisplay.Icon::class.java)
+        assertThat((sectionDisplay as SectionDisplay.Icon).icon).isEqualTo(Icons.Filled.Mood)
     }
 
     /** Simulates a complete drag gesture on the scrubber. */

@@ -19,6 +19,7 @@ import com.android.contactspicker.config.ContactsQueryMode
 import com.android.contactspicker.data.model.Contact
 import com.android.contactspicker.data.model.MimeType
 import com.android.contactspicker.data.repository.ContactsRepository
+import com.android.contactspicker.testdata.ContactTestDataFactory
 import com.android.contactspicker.viewmodel.ContactGroupingMetadata
 import com.android.contactspicker.viewmodel.GroupedContactsData
 
@@ -41,12 +42,10 @@ class FakeContactsRepository : ContactsRepository {
     var lastSearchContactsUserId: Int? = null
         private set
 
-    fun setInitialContacts(
-        contacts: List<Contact>,
-        metadata: ContactGroupingMetadata = ContactGroupingMetadata.EMPTY,
-    ) {
+    fun setInitialContacts(contacts: List<Contact>) {
         initialContacts = contacts
-        initialContactGroupingMetadata = metadata
+        initialContactGroupingMetadata =
+            ContactTestDataFactory.createContactGroupingMetadataForTest(contacts)
         exceptionToThrow = null
     }
 

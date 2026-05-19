@@ -21,7 +21,7 @@ import android.platform.test.flag.junit.CheckFlagsRule
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import com.android.contactspicker.data.model.Contact
 import com.android.contactspicker.data.model.SectionKey
-import com.android.contactspicker.data.model.SectionKey.LetterKey
+import com.android.contactspicker.data.model.SectionKey.StringKey
 import com.android.contactspicker.testdata.ContactTestDataFactory
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -36,11 +36,7 @@ class ScrubberPositionToListIndexMapperTest {
 
     @Test
     fun toListIndex_noContacts_returnsZero() {
-        val mapper =
-            ScrubberPositionToListIndexMapper(
-                sortedMapOf(SectionKey.COMPARATOR),
-                showPrivacyBanner = false,
-            )
+        val mapper = ScrubberPositionToListIndexMapper(emptyMap(), showPrivacyBanner = false)
         assertThat(mapper.toListIndex(0.5f)).isEqualTo(0)
         assertThat(mapper.toListIndex(1f)).isEqualTo(0)
     }
@@ -48,8 +44,7 @@ class ScrubberPositionToListIndexMapperTest {
     @Test
     fun toListIndex_singleSection_noPrivacyBanner_mapsCorrectly() {
         val contacts = ContactTestDataFactory.createContactList(11)
-        val sections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(SectionKey.COMPARATOR, LetterKey('A') to contacts)
+        val sections: Map<SectionKey, List<Contact>> = linkedMapOf(StringKey("A") to contacts)
         val mapper = ScrubberPositionToListIndexMapper(sections, showPrivacyBanner = false)
         // Expected Result is (11 - 1)*verticalOffsetFraction + stickyHeaderOffset(1)
         assertThat(mapper.toListIndex(0f)).isEqualTo(0)
@@ -61,8 +56,7 @@ class ScrubberPositionToListIndexMapperTest {
     @Test
     fun toListIndex_singleSection_withPrivacyBanner_mapsCorrectly() {
         val contacts = ContactTestDataFactory.createContactList(11)
-        val sections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(SectionKey.COMPARATOR, LetterKey('A') to contacts)
+        val sections: Map<SectionKey, List<Contact>> = linkedMapOf(StringKey("A") to contacts)
         val mapper = ScrubberPositionToListIndexMapper(sections, showPrivacyBanner = true)
         // Expected Result is (11 - 1)*verticalOffsetFraction + stickyHeaderOffset(1) +
         // PrivacyBannerOffset(1)
@@ -76,12 +70,11 @@ class ScrubberPositionToListIndexMapperTest {
     fun toListIndex_multipleSections_noPrivacyBanner_mapsCorrectly() {
         val contacts = ContactTestDataFactory.createContactList(21)
         val sections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(
-                SectionKey.COMPARATOR,
-                LetterKey('A') to contacts.subList(0, 5),
-                LetterKey('B') to contacts.subList(5, 10),
-                LetterKey('C') to contacts.subList(10, 15),
-                LetterKey('D') to contacts.subList(15, 21),
+            linkedMapOf(
+                StringKey("A") to contacts.subList(0, 5),
+                StringKey("B") to contacts.subList(5, 10),
+                StringKey("C") to contacts.subList(10, 15),
+                StringKey("D") to contacts.subList(15, 21),
             )
         val mapper = ScrubberPositionToListIndexMapper(sections, showPrivacyBanner = false)
         // Edge case where we map 0f verticalOffsetFraction to top of the list, instead of first
@@ -103,12 +96,11 @@ class ScrubberPositionToListIndexMapperTest {
     fun toListIndex_multipleSections_withPrivacyBanner() {
         val contacts = ContactTestDataFactory.createContactList(21)
         val sections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(
-                SectionKey.COMPARATOR,
-                LetterKey('A') to contacts.subList(0, 5),
-                LetterKey('B') to contacts.subList(5, 10),
-                LetterKey('C') to contacts.subList(10, 15),
-                LetterKey('D') to contacts.subList(15, 21),
+            linkedMapOf(
+                StringKey("A") to contacts.subList(0, 5),
+                StringKey("B") to contacts.subList(5, 10),
+                StringKey("C") to contacts.subList(10, 15),
+                StringKey("D") to contacts.subList(15, 21),
             )
         val mapper = ScrubberPositionToListIndexMapper(sections, showPrivacyBanner = true)
         // Edge case where we map 0f verticalOffsetFraction to top of the list, instead of first
@@ -133,20 +125,15 @@ class ScrubberPositionToListIndexMapperTest {
 
     @Test
     fun toVerticalOffsetFraction_noContacts_returnsZero() {
-        val mapper =
-            ScrubberPositionToListIndexMapper(
-                sortedMapOf(SectionKey.COMPARATOR),
-                showPrivacyBanner = false,
-            )
+        val mapper = ScrubberPositionToListIndexMapper(emptyMap(), showPrivacyBanner = false)
         assertThat(mapper.toVerticalOffsetFraction(10f)).isEqualTo(0f)
     }
 
     @Test
     fun toVerticalOffsetFraction_SingleContact_returnsZero() {
         val sections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(
-                SectionKey.COMPARATOR,
-                LetterKey('A') to listOf(ContactTestDataFactory.GENERIC_DISPLAY_NAME_CONTACT),
+            linkedMapOf(
+                StringKey("A") to listOf(ContactTestDataFactory.GENERIC_DISPLAY_NAME_CONTACT)
             )
 
         val mapper = ScrubberPositionToListIndexMapper(sections, showPrivacyBanner = false)
@@ -157,10 +144,9 @@ class ScrubberPositionToListIndexMapperTest {
     fun toVerticalOffsetFraction_multipleSections_noPrivacyBanner_mapsCorrectly() {
         val contacts = ContactTestDataFactory.createContactList(11)
         val sections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(
-                SectionKey.COMPARATOR,
-                LetterKey('A') to contacts.subList(0, 5),
-                LetterKey('B') to contacts.subList(5, 11),
+            linkedMapOf(
+                StringKey("A") to contacts.subList(0, 5),
+                StringKey("B") to contacts.subList(5, 11),
             )
         val mapper = ScrubberPositionToListIndexMapper(sections, showPrivacyBanner = false)
         // First section sticky header maps to 0f verticalOffsetFraction
@@ -183,10 +169,9 @@ class ScrubberPositionToListIndexMapperTest {
     fun toVerticalOffsetFraction_multipleSections_withPrivacyBanner() {
         val contacts = ContactTestDataFactory.createContactList(11)
         val sections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(
-                SectionKey.COMPARATOR,
-                LetterKey('A') to contacts.subList(0, 5),
-                LetterKey('B') to contacts.subList(5, 11),
+            linkedMapOf(
+                StringKey("A") to contacts.subList(0, 5),
+                StringKey("B") to contacts.subList(5, 11),
             )
         val mapper = ScrubberPositionToListIndexMapper(sections, showPrivacyBanner = true)
 
@@ -213,10 +198,9 @@ class ScrubberPositionToListIndexMapperTest {
     fun toVerticalOffsetFraction_preciseListIndex_mapsCorrectly() {
         val contacts = ContactTestDataFactory.createContactList(11)
         val sections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(
-                SectionKey.COMPARATOR,
-                LetterKey('A') to contacts.subList(0, 5),
-                LetterKey('B') to contacts.subList(5, 11),
+            linkedMapOf(
+                StringKey("A") to contacts.subList(0, 5),
+                StringKey("B") to contacts.subList(5, 11),
             )
         val mapper = ScrubberPositionToListIndexMapper(sections, showPrivacyBanner = false)
 
@@ -234,32 +218,28 @@ class ScrubberPositionToListIndexMapperTest {
     fun getSectionKeyForContactIndex_multipleSections_mapsCorrectly() {
         val contacts = ContactTestDataFactory.createContactList(21)
         val sections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(
-                SectionKey.COMPARATOR,
-                LetterKey('A') to contacts.subList(0, 5),
-                LetterKey('B') to contacts.subList(5, 10),
-                LetterKey('C') to contacts.subList(10, 15),
-                LetterKey('D') to contacts.subList(15, 21),
+            linkedMapOf(
+                StringKey("A") to contacts.subList(0, 5),
+                StringKey("B") to contacts.subList(5, 10),
+                StringKey("C") to contacts.subList(10, 15),
+                StringKey("D") to contacts.subList(15, 21),
             )
         val mapper = ScrubberPositionToListIndexMapper(sections, showPrivacyBanner = false)
 
-        assertThat(mapper.getSectionKeyForContactIndex(0)).isEqualTo(LetterKey('A'))
-        assertThat(mapper.getSectionKeyForContactIndex(4)).isEqualTo(LetterKey('A'))
-        assertThat(mapper.getSectionKeyForContactIndex(5)).isEqualTo(LetterKey('B'))
-        assertThat(mapper.getSectionKeyForContactIndex(9)).isEqualTo(LetterKey('B'))
-        assertThat(mapper.getSectionKeyForContactIndex(10)).isEqualTo(LetterKey('C'))
-        assertThat(mapper.getSectionKeyForContactIndex(14)).isEqualTo(LetterKey('C'))
-        assertThat(mapper.getSectionKeyForContactIndex(15)).isEqualTo(LetterKey('D'))
-        assertThat(mapper.getSectionKeyForContactIndex(20)).isEqualTo(LetterKey('D'))
+        assertThat(mapper.getSectionKeyForContactIndex(0)).isEqualTo(StringKey("A"))
+        assertThat(mapper.getSectionKeyForContactIndex(4)).isEqualTo(StringKey("A"))
+        assertThat(mapper.getSectionKeyForContactIndex(5)).isEqualTo(StringKey("B"))
+        assertThat(mapper.getSectionKeyForContactIndex(9)).isEqualTo(StringKey("B"))
+        assertThat(mapper.getSectionKeyForContactIndex(10)).isEqualTo(StringKey("C"))
+        assertThat(mapper.getSectionKeyForContactIndex(14)).isEqualTo(StringKey("C"))
+        assertThat(mapper.getSectionKeyForContactIndex(15)).isEqualTo(StringKey("D"))
+        assertThat(mapper.getSectionKeyForContactIndex(20)).isEqualTo(StringKey("D"))
     }
 
     @Test
     fun getSectionKeyForContactIndex_outOfBounds_returnsNull() {
         val sections: Map<SectionKey, List<Contact>> =
-            sortedMapOf(
-                SectionKey.COMPARATOR,
-                LetterKey('A') to ContactTestDataFactory.createContactList(5),
-            )
+            linkedMapOf(StringKey("A") to ContactTestDataFactory.createContactList(5))
         val mapper = ScrubberPositionToListIndexMapper(sections, showPrivacyBanner = false)
         assertThat(mapper.getSectionKeyForContactIndex(-1)).isNull()
     }

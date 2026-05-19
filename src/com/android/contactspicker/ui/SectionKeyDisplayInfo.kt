@@ -23,10 +23,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.android.contactspicker.R
+import com.android.contactspicker.data.model.ELLIPSE_HEADER_SYMBOL
 import com.android.contactspicker.data.model.SectionKey
-import com.android.contactspicker.data.model.SectionKey.EmojiSection
 import com.android.contactspicker.data.model.SectionKey.FavoriteSection
-import com.android.contactspicker.data.model.SectionKey.LetterKey
 import com.android.contactspicker.data.model.SectionKey.StringKey
 
 /** Represent the display information of a [SectionKey] in the UI. */
@@ -42,13 +41,10 @@ sealed class SectionDisplay {
     ) : SectionDisplay()
 }
 
-private const val ELLIPSE_HEADER_SYMBOL = "\u2026"
-
 /** Returns the [SectionDisplay] for the given [SectionKey]. */
 @Composable
 fun SectionKey.getSectionDisplay(): SectionDisplay {
     return when (this) {
-        is LetterKey -> SectionDisplay.Text(text = letter.toString())
         is StringKey ->
             if (header == ELLIPSE_HEADER_SYMBOL) {
                 SectionDisplay.Icon(
@@ -65,12 +61,6 @@ fun SectionKey.getSectionDisplay(): SectionDisplay {
                 icon = Icons.Filled.Star,
                 iconContentDescription =
                     stringResource(R.string.favorites_header_icon_content_description),
-            )
-        EmojiSection ->
-            SectionDisplay.Icon(
-                icon = Icons.Filled.Mood,
-                iconContentDescription =
-                    stringResource(R.string.emoji_header_icon_content_description),
             )
     }
 }

@@ -17,13 +17,9 @@ package com.android.contactspicker.viewmodel
 
 import androidx.collection.LongObjectMap
 import androidx.collection.emptyLongObjectMap
-import com.android.contactspicker.Flags
 import com.android.contactspicker.data.model.Contact
 import com.android.contactspicker.data.model.SectionKey
-import com.android.contactspicker.data.model.SectionKey.EmojiSection
 import com.android.contactspicker.data.model.SectionKey.FavoriteSection
-import com.android.contactspicker.data.model.SectionKey.LetterKey
-import java.util.TreeMap
 
 internal const val FALLBACK_SECTION_HEADER = "?"
 
@@ -34,40 +30,13 @@ class ContactsGrouper(
 ) {
 
     /**
-     * The contacts grouped into a [Map] by their [SectionKey] ordered in correct sequence to
-     * display on UI
+     * The contacts grouped into a [Map] by their [SectionKey], ordered according to the section
+     * headers provided in [contactGroupingMetadata].
      *
-     * Favorites are placed in a special [FavoriteSection]. Non-favorites are grouped by their
-     * display name's initial letter or [EmojiSection] if no valid letter is found.
+     * Favorite contacts are placed in a special [FavoriteSection]. All other contacts are grouped
+     * based on the mapping defined in [contactGroupingMetadata].
      */
     val availableContactsGroups: Map<SectionKey, List<Contact>> by lazy {
-        if (Flags.enableContactGroupingUsingCp2()) {
-            availableContactsGroupsUsingMetadata()
-        } else {
-            availableContactsGroupsCustom()
-        }
-    }
-
-    private fun availableContactsGroupsCustom(): Map<SectionKey, List<Contact>> {
-        val favorites = mutableListOf<Contact>()
-        val groups = TreeMap<SectionKey, MutableList<Contact>>(SectionKey.COMPARATOR)
-
-        contacts.forEach { contact ->
-            if (contact.isFavorite) {
-                favorites.add(contact)
-            }
-            val key = contact.getDefaultSectionKey()
-            groups.getOrPut(key) { mutableListOf() }.add(contact)
-        }
-
-        if (favorites.isNotEmpty()) {
-            groups[FavoriteSection] = favorites
-        }
-
-        return groups
-    }
-
-    private fun availableContactsGroupsUsingMetadata(): Map<SectionKey, List<Contact>> {
         val groups = LinkedHashMap<SectionKey, MutableList<Contact>>()
         groups[FavoriteSection] = mutableListOf()
 
@@ -86,24 +55,7 @@ class ContactsGrouper(
             groups.remove(FavoriteSection)
         }
 
-        return groups
-    }
-
-    /**
-     * Returns the primary [SectionKey] where this contact belongs in the main list (e.g., a letter
-     * or an emoji).
-     *
-     * Note: All contacts, including favorites, are assigned a default section key. Favorites will
-     * appear in the section returned by this method in addition to being placed in the
-     * [FavoriteSection].
-     */
-    internal fun Contact.getDefaultSectionKey(): SectionKey {
-        val initial = getDisplayNameInitialLetter()
-        return if (initial != null) {
-            LetterKey(initial)
-        } else {
-            EmojiSection
-        }
+        groups
     }
 }
 
