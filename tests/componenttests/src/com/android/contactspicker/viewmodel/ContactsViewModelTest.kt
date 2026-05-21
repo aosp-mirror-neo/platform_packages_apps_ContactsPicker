@@ -1836,6 +1836,7 @@ class ContactsViewModelTest {
         initialContacts: List<Contact>,
         requestedMimeTypes: List<String>,
         isMultiSelect: Boolean = false,
+        callingAppName: String? = TEST_APP_NAME,
         callingUid: Int = TEST_CALLING_UID,
     ) {
         fakeContactsRepository.setInitialContacts(initialContacts)
@@ -1856,7 +1857,7 @@ class ContactsViewModelTest {
                 intentAction = ContactsPickerSessionContract.ACTION_PICK_CONTACTS,
                 intentType = null,
                 intentExtras = extras,
-                callingAppName = TEST_APP_NAME,
+                callingAppName = callingAppName,
                 callingPackageName = TEST_PACKAGE_NAME,
                 callingAppUid = callingUid,
                 callingAppTargetSdk = ACTION_PICK_TAKEOVER_TARGET_SDK_THRESHOLD,
@@ -2493,6 +2494,44 @@ class ContactsViewModelTest {
 
         assertThat(events).hasSize(1)
         assertThat(getUrisFromClipData(events.first())).containsExactly(uri1, uri2)
+    }
+
+    @Test
+    fun sanitizeCallingAppName_removesNewLines() {
+        val maliciousLabel = "   App Name  \n\n\n   Multiline message"
+        initializeViewModelForActionPickContacts(
+            initialContacts = listOf(ContactTestDataFactory.GENERIC_PHONE_CONTACT),
+            requestedMimeTypes = listOf(Phone.CONTENT_ITEM_TYPE),
+            callingAppName = maliciousLabel,
+        )
+
+        val state = viewModel.uiState.value
+        assertThat(state).isInstanceOf(ContactsListState.Success::class.java)
+        val successState = state as ContactsListState.Success
+        val sanitizedAppName = successState.callingAppName
+
+        // Verify that leading white spaces and new line chars are removed
+        assertThat(sanitizedAppName).startsWith("App Name")
+        assertThat(sanitizedAppName).doesNotContain("\n")
+    }
+
+    @Test
+    fun sanitizeCallingAppName_handlesLongStrings() {
+        val longAppName = "A".repeat(2000)
+        initializeViewModelForActionPickContacts(
+            initialContacts = listOf(ContactTestDataFactory.GENERIC_PHONE_CONTACT),
+            requestedMimeTypes = listOf(Phone.CONTENT_ITEM_TYPE),
+            callingAppName = longAppName,
+        )
+
+        val state = viewModel.uiState.value
+        assertThat(state).isInstanceOf(ContactsListState.Success::class.java)
+        val successState = state as ContactsListState.Success
+        val sanitizedAppName = successState.callingAppName
+
+        // Verify the string is truncated to the max safe length (1000)
+        assertThat(sanitizedAppName).isNotNull()
+        assertThat(sanitizedAppName!!.length).isAtMost(1000)
     }
 }
 

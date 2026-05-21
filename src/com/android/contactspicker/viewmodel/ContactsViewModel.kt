@@ -19,10 +19,12 @@ import android.content.ClipData
 import android.content.ContentProvider
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageItemInfo
 import android.net.Uri
 import android.os.Bundle
 import android.os.Trace
 import android.os.UserHandle
+import android.text.TextUtils
 import android.util.Log
 import androidx.annotation.OpenForTesting
 import androidx.lifecycle.ViewModel
@@ -188,7 +190,7 @@ constructor(
         callingAppUid: Int,
         callingAppTargetSdk: Int,
     ): Boolean {
-        this.callingAppName = callingAppName
+        this.callingAppName = getSanitizedAppName(callingAppName)
         this.callingPackageName = callingPackageName
         this.callingAppUid = callingAppUid
 
@@ -862,5 +864,16 @@ constructor(
         // view model is destroyed because the user exited the app with an unfinished session.
         contactsPickerLogger.logContactsPickerSessionCancelled()
         super.onCleared()
+    }
+
+    internal fun getSanitizedAppName(callingAppName: String?): String? {
+        if (callingAppName.isNullOrEmpty()) return callingAppName
+        return TextUtils.makeSafeForPresentation(
+                callingAppName,
+                PackageItemInfo.MAX_SAFE_LABEL_LENGTH, // Default max length
+                PackageItemInfo.DEFAULT_MAX_LABEL_SIZE_PX, // Default max pixel size
+                TextUtils.SAFE_STRING_FLAG_TRIM or TextUtils.SAFE_STRING_FLAG_SINGLE_LINE,
+            )
+            .toString()
     }
 }
