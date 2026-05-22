@@ -17,6 +17,7 @@ package com.android.contactspicker.data.repository
 
 import android.content.ContentProvider
 import android.content.Context
+import android.content.pm.PackageManager
 import android.database.Cursor
 import android.net.Uri
 import android.provider.ContactsContract
@@ -26,9 +27,12 @@ import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.Contacts.MATCH_ALL_MIMETYPES_PARAM_KEY
 import android.provider.ContactsContract.Contacts.REQUESTED_MIMETYPES_PARAM_KEY
 import android.provider.ContactsContract.Data
+import android.telephony.PhoneNumberUtils
+import android.telephony.TelephonyManager
 import androidx.annotation.VisibleForTesting
 import androidx.collection.mutableLongObjectMapOf
 import androidx.core.net.toUri
+import com.android.contactspicker.Flags
 import com.android.contactspicker.R
 import com.android.contactspicker.config.ContactsQueryMode
 import com.android.contactspicker.data.model.Contact
@@ -43,6 +47,7 @@ import com.android.contactspicker.viewmodel.FALLBACK_SECTION_HEADER
 import com.android.contactspicker.viewmodel.GroupedContactsData
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.LinkedHashMap
+import java.util.Locale
 import javax.inject.Inject
 import kotlin.math.min
 import kotlinx.coroutines.Dispatchers
@@ -164,7 +169,7 @@ constructor(@param:ApplicationContext private val context: Context) : ContactsRe
                 emails = emails,
             )
 
-        fun toPhoneContact(id: Long) =
+        fun toPhoneContact(id: Long, countryIso: String) =
             PhoneContact(
                 id = id,
                 displayName = displayName,
@@ -172,7 +177,9 @@ constructor(@param:ApplicationContext private val context: Context) : ContactsRe
                 isFavorite = isFavorite,
                 lookupKey = lookupKey,
                 displayNameSource = displayNameSource,
-                phones = phones,
+                phones =
+                    if (Flags.deduplicatePhoneNumbers()) phones.distinctByPhoneNumber(countryIso)
+                    else phones,
             )
     }
 
@@ -381,6 +388,7 @@ constructor(@param:ApplicationContext private val context: Context) : ContactsRe
             val labelIndex = c.getColumnIndex(Phone.LABEL)
             val sourceIndex = c.getColumnIndex(Phone.DISPLAY_NAME_SOURCE)
 
+            val countryIso = getDeviceCountryIso()
             while (c.moveToNext()) {
                 val sectionHeader =
                     if (headerIterator.hasNext()) headerIterator.next() else FALLBACK_SECTION_HEADER
@@ -419,7 +427,7 @@ constructor(@param:ApplicationContext private val context: Context) : ContactsRe
 
             val aggregatedContacts =
                 contactIdToContactBuilders.map { (contactId, builder) ->
-                    builder.toPhoneContact(contactId)
+                    builder.toPhoneContact(contactId, countryIso)
                 }
             GroupedContactsData(
                 contacts = aggregatedContacts,
@@ -742,4 +750,34 @@ constructor(@param:ApplicationContext private val context: Context) : ContactsRe
      */
     internal fun String?.displayNameOrNoNamePlaceholder(context: Context): String =
         this?.takeIf { it.isNotBlank() } ?: context.getString(R.string.no_name_placeholder)
+
+    private fun getDeviceCountryIso(): String {
+        if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) {
+            val telephonyManager = context.getSystemService(TelephonyManager::class.java)
+            val networkCountry = telephonyManager?.networkCountryIso
+            if (!networkCountry.isNullOrEmpty()) {
+                return networkCountry
+            }
+        }
+        return Locale.getDefault().country.takeIf { it.isNotEmpty() } ?: "US"
+    }
+}
+
+/**
+ * Deduplicates a list of PhoneEntry objects based on their semantic phone number representation.
+ */
+@VisibleForTesting
+internal fun List<PhoneEntry>.distinctByPhoneNumber(countryIso: String): List<PhoneEntry> {
+    if (size <= 1) return this
+    val distinctPhones = mutableListOf<PhoneEntry>()
+    for (phone in this) {
+        val isDuplicate =
+            distinctPhones.any {
+                PhoneNumberUtils.areSamePhoneNumber(it.number, phone.number, countryIso)
+            }
+        if (!isDuplicate) {
+            distinctPhones.add(phone)
+        }
+    }
+    return distinctPhones
 }

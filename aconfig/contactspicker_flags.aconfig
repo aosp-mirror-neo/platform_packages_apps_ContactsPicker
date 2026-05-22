@@ -17,3 +17,13 @@ flag {
         purpose: PURPOSE_BUGFIX
     }
 }
+
+flag {
+    name: "deduplicate_phone_numbers"
+    namespace: "profile_experiences"
+    description: "Deduplicates phone numbers returned by CP2"
+    bug: "504715577"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}

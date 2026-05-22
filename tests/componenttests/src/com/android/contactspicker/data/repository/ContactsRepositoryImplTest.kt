@@ -25,6 +25,7 @@ import android.content.pm.ProviderInfo
 import android.content.res.Resources
 import android.database.MatrixCursor
 import android.os.Bundle
+import android.platform.test.annotations.RequiresFlagsDisabled
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.CheckFlagsRule
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
@@ -45,6 +46,7 @@ import com.android.contactspicker.data.model.DisplayNameContact
 import com.android.contactspicker.data.model.EmailContact
 import com.android.contactspicker.data.model.MimeType
 import com.android.contactspicker.data.model.PhoneContact
+import com.android.contactspicker.data.model.PhoneEntry
 import com.android.contactspicker.fakes.FakeContentProvider
 import com.android.contactspicker.viewmodel.FALLBACK_SECTION_HEADER
 import com.google.common.truth.Truth.assertThat
@@ -397,6 +399,121 @@ class ContactsRepositoryImplTest {
                 put(3L, "C")
             }
         assertThat(result.groupingMetadata.contactIdToSectionMap).isEqualTo(expectedMap)
+    }
+
+    suspend fun setupAndGetPhoneContactWithDuplicateNumbers(): PhoneContact {
+        val queryMode = ContactsQueryMode.PhonesOnly
+        val uriToExpect =
+            Phone.CONTENT_URI.buildUpon()
+                .appendQueryParameter(Contacts.EXTRA_ADDRESS_BOOK_INDEX, "true")
+                .build()
+        val cursor =
+            createCursorWithExtras(
+                createPhoneCursor().apply {
+                    addPhoneRow(
+                        number = "555-0123",
+                        dataId = TEST_CONTACT_DATA_ID_1,
+                        type = Phone.TYPE_HOME,
+                    )
+                    addPhoneRow(
+                        number = "555-0123",
+                        dataId = TEST_CONTACT_DATA_ID_2,
+                        type = Phone.TYPE_WORK,
+                    )
+                }
+            )
+        fakeContentProvider.setCursorForUri(uriToExpect, cursor)
+
+        val result = repository.getContacts(queryMode, currentUserId)
+
+        assertThat(result.contacts).hasSize(1)
+        return result.contacts.first() as PhoneContact
+    }
+
+    @Test
+    @RequiresFlagsEnabled(com.android.contactspicker.Flags.FLAG_DEDUPLICATE_PHONE_NUMBERS)
+    fun getContacts_phonesOnlyModeAndFlagEnabled_deduplicatesExactPhoneNumbers() = runTest {
+        val phoneContact = setupAndGetPhoneContactWithDuplicateNumbers()
+        assertThat(phoneContact.phones).hasSize(1)
+        assertThat(phoneContact.phones[0].number).isEqualTo("555-0123")
+        assertThat(phoneContact.phones[0].id).isEqualTo(TEST_CONTACT_DATA_ID_1)
+    }
+
+    @Test
+    @RequiresFlagsDisabled(com.android.contactspicker.Flags.FLAG_DEDUPLICATE_PHONE_NUMBERS)
+    fun getContacts_phonesOnlyModeAndFlagDisabled_doesNotDeduplicateExactPhoneNumbers() = runTest {
+        val phoneContact = setupAndGetPhoneContactWithDuplicateNumbers()
+        assertThat(phoneContact.phones).hasSize(2)
+        assertThat(phoneContact.phones[0].number).isEqualTo("555-0123")
+        assertThat(phoneContact.phones[0].id).isEqualTo(TEST_CONTACT_DATA_ID_1)
+        assertThat(phoneContact.phones[1].number).isEqualTo("555-0123")
+        assertThat(phoneContact.phones[1].id).isEqualTo(TEST_CONTACT_DATA_ID_2)
+    }
+
+    @Test
+    @RequiresFlagsEnabled(com.android.contactspicker.Flags.FLAG_DEDUPLICATE_PHONE_NUMBERS)
+    fun getContacts_phonesOnlyMode_deduplicatesSemanticPhoneNumbers() = runTest {
+        val queryMode = ContactsQueryMode.PhonesOnly
+        val phoneNumber1 = "650-555-0123"
+        val phoneNumber2 = "06505550123"
+        val phoneNumber3 = "06505550123"
+        val uriToExpect =
+            Phone.CONTENT_URI.buildUpon()
+                .appendQueryParameter(Contacts.EXTRA_ADDRESS_BOOK_INDEX, "true")
+                .build()
+        val cursor =
+            createCursorWithExtras(
+                createPhoneCursor().apply {
+                    addPhoneRow(number = phoneNumber1, dataId = 1L, type = Phone.TYPE_MOBILE)
+                    addPhoneRow(number = phoneNumber2, dataId = 2L, type = Phone.TYPE_HOME)
+                    addPhoneRow(number = phoneNumber3, dataId = 3L, type = Phone.TYPE_WORK)
+                }
+            )
+        fakeContentProvider.setCursorForUri(uriToExpect, cursor)
+
+        val result = repository.getContacts(queryMode, currentUserId)
+
+        assertThat(result.contacts).hasSize(1)
+        val phoneContact = result.contacts.first() as PhoneContact
+
+        assertThat(phoneContact.phones).hasSize(1)
+        assertThat(phoneContact.phones[0].number).isEqualTo(phoneNumber1)
+        assertThat(phoneContact.phones[0].id).isEqualTo(1L)
+    }
+
+    @Test
+    fun getContacts_phonesOnlyMode_keepsDistinctPhoneNumbers() = runTest {
+        val queryMode = ContactsQueryMode.PhonesOnly
+        val uriToExpect =
+            Phone.CONTENT_URI.buildUpon()
+                .appendQueryParameter(Contacts.EXTRA_ADDRESS_BOOK_INDEX, "true")
+                .build()
+        val cursor =
+            createCursorWithExtras(
+                createPhoneCursor().apply {
+                    addPhoneRow(
+                        number = "555-0123",
+                        dataId = TEST_CONTACT_DATA_ID_1,
+                        type = Phone.TYPE_HOME,
+                    )
+                    addPhoneRow(
+                        number = "555-9999",
+                        dataId = TEST_CONTACT_DATA_ID_2,
+                        type = Phone.TYPE_WORK,
+                    )
+                }
+            )
+        fakeContentProvider.setCursorForUri(uriToExpect, cursor)
+
+        val result = repository.getContacts(queryMode, currentUserId)
+
+        assertThat(result.contacts).hasSize(1)
+        val phoneContact = result.contacts.first() as PhoneContact
+
+        // Assert that both distinct numbers are kept
+        assertThat(phoneContact.phones).hasSize(2)
+        assertThat(phoneContact.phones[0].number).isEqualTo("555-0123")
+        assertThat(phoneContact.phones[1].number).isEqualTo("555-9999")
     }
 
     @Test
@@ -783,6 +900,23 @@ class ContactsRepositoryImplTest {
                 counts = intArrayOf(1, 2),
             )
         assertThat(iterator.hasNext()).isFalse()
+    }
+
+    @Test
+    fun distinctByPhoneNumber_removesSemanticDuplicates() {
+        val countryIso = "US"
+        val inputList =
+            listOf(
+                PhoneEntry(id = 1, number = "+1-650-555-0123"),
+                PhoneEntry(id = 2, number = "+16505550123"), // Duplicate
+                PhoneEntry(id = 3, number = "+1-650-555-9999"), // Distinct
+            )
+
+        val result = inputList.distinctByPhoneNumber(countryIso)
+
+        assertThat(result).hasSize(2)
+        assertThat(result[0].number).isEqualTo("+1-650-555-0123")
+        assertThat(result[1].number).isEqualTo("+1-650-555-9999")
     }
 
     private fun createDisplayNameCursor(): MatrixCursor =
