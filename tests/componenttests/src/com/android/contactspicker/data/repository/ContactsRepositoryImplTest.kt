@@ -431,7 +431,7 @@ class ContactsRepositoryImplTest {
     }
 
     @Test
-    fun getContactsForIntent_groupsMultipleEntriesForSameContact() = runTest {
+    fun getContacts_groupsMultipleEntriesForSameContact() = runTest {
         val queryMode = ContactsQueryMode.PhonesOnly
         val uriToExpect =
             Phone.CONTENT_URI.buildUpon()
@@ -467,7 +467,7 @@ class ContactsRepositoryImplTest {
     }
 
     @Test
-    fun getContactsForIntent_phonesOnlyMode_passesUriValueCorrectly() = runTest {
+    fun getContacts_phonesOnlyMode_passesUriValueCorrectly() = runTest {
         val queryMode = ContactsQueryMode.PhonesOnly
         val fakeUri = "content://fake/uri/123"
         val uriToExpect =
@@ -502,7 +502,7 @@ class ContactsRepositoryImplTest {
     }
 
     @Test
-    fun getContactsForIntent_emailsOnlyMode_passesUriValueCorrectly() = runTest {
+    fun getContacts_emailsOnlyMode_passesUriValueCorrectly() = runTest {
         val queryMode = ContactsQueryMode.EmailsOnly
         val fakeUri = "content://fake/uri/111"
         val uriToExpect =
@@ -537,7 +537,7 @@ class ContactsRepositoryImplTest {
     }
 
     @Test
-    fun getContactsForIntent_displayNamesOnlyMode_passesUriValueCorrectly() = runTest {
+    fun getContacts_displayNamesOnlyMode_passesUriValueCorrectly() = runTest {
         val queryMode = ContactsQueryMode.DisplayNamesOnly
         val fakeUri = "content://fake/uri/123"
         val uriToExpect =
