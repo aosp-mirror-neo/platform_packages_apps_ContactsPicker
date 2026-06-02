@@ -24,9 +24,8 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.android.contactspicker.data.model.SectionKey.EmojiSection
+import com.android.contactspicker.data.model.ELLIPSE_HEADER_SYMBOL
 import com.android.contactspicker.data.model.SectionKey.FavoriteSection
-import com.android.contactspicker.data.model.SectionKey.LetterKey
 import com.android.contactspicker.data.model.SectionKey.StringKey
 import org.junit.Rule
 import org.junit.Test
@@ -46,14 +45,6 @@ class ScrubberLabelTest {
     }
 
     @Test
-    fun scrubberLabel_whenSectionKeyIsLetter_displaysText() {
-        val letterKey = LetterKey('A')
-        composeTestRule.setContent { ScrubberLabel(sectionKey = letterKey) }
-        assertLabelContent(visibleTag = SCRUBBER_LABEL_TEXT_TEST_TAG)
-        composeTestRule.onNodeWithTag(SCRUBBER_LABEL_TEXT_TEST_TAG).assertTextEquals("A")
-    }
-
-    @Test
     fun scrubberLabel_whenSectionKeyIsString_displaysText() {
         val stringKey = StringKey("Header")
         composeTestRule.setContent { ScrubberLabel(sectionKey = stringKey) }
@@ -69,9 +60,9 @@ class ScrubberLabelTest {
     }
 
     @Test
-    fun scrubberLabel_whenSectionKeyIsEmoji_displaysEmojiIcon() {
-        val emojiKey = EmojiSection
-        composeTestRule.setContent { ScrubberLabel(sectionKey = emojiKey) }
+    fun scrubberLabel_whenSectionKeyIsEllipse_displaysEmojiIcon() {
+        val ellipseKey = StringKey(ELLIPSE_HEADER_SYMBOL)
+        composeTestRule.setContent { ScrubberLabel(sectionKey = ellipseKey) }
         assertLabelContent(visibleTag = SCRUBBER_LABEL_EMOJI_ICON_TEST_TAG)
     }
 

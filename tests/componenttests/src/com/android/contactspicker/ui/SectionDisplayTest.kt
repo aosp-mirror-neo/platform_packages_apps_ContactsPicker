@@ -28,9 +28,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.android.contactspicker.R
-import com.android.contactspicker.data.model.SectionKey.EmojiSection
+import com.android.contactspicker.data.model.ELLIPSE_HEADER_SYMBOL
 import com.android.contactspicker.data.model.SectionKey.FavoriteSection
-import com.android.contactspicker.data.model.SectionKey.LetterKey
 import com.android.contactspicker.data.model.SectionKey.StringKey
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -46,16 +45,6 @@ class SectionDisplayTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     @Test
-    fun getSectionDisplay_forLetterKey_returnsText() {
-        val key = LetterKey('Z')
-        var display: SectionDisplay? = null
-        composeTestRule.setContent { display = key.getSectionDisplay() }
-
-        assertThat(display).isInstanceOf(SectionDisplay.Text::class.java)
-        assertThat((display as SectionDisplay.Text).text).isEqualTo("Z")
-    }
-
-    @Test
     fun getSectionDisplay_forStringKey_returnsText() {
         val key = StringKey("Other")
         var display: SectionDisplay? = null
@@ -66,8 +55,8 @@ class SectionDisplayTest {
     }
 
     @Test
-    fun getSectionDisplay_forStringKeyWithDots_returnsEmojiIcon() {
-        val key = StringKey("\u2026")
+    fun getSectionDisplay_forStringKeyWithEllipse_returnsEmojiIcon() {
+        val key = StringKey(ELLIPSE_HEADER_SYMBOL)
         var display: SectionDisplay? = null
         composeTestRule.setContent { display = key.getSectionDisplay() }
 
@@ -92,19 +81,5 @@ class SectionDisplayTest {
             .isEqualTo(context.getString(R.string.favorites_header_icon_content_description))
         assertThat(iconDisplay.text)
             .isEqualTo(context.getString(R.string.contacts_picker_favorites_header))
-    }
-
-    @Test
-    fun getSectionDisplay_forEmojiSection_returnsIconWithoutText() {
-        val key = EmojiSection
-        var display: SectionDisplay? = null
-        composeTestRule.setContent { display = key.getSectionDisplay() }
-
-        assertThat(display).isInstanceOf(SectionDisplay.Icon::class.java)
-        val iconDisplay = display as SectionDisplay.Icon
-        assertThat(iconDisplay.icon).isEqualTo(Icons.Filled.Mood)
-        assertThat(iconDisplay.iconContentDescription)
-            .isEqualTo(context.getString(R.string.emoji_header_icon_content_description))
-        assertThat(iconDisplay.text).isNull()
     }
 }

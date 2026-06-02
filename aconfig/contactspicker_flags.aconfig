@@ -9,16 +9,6 @@ flag {
 }
 
 flag {
-    name: "enable_contact_grouping_using_cp2"
-    namespace: "profile_experiences"
-    description: "Enables the system contacts picker to use grouping metadata provided by the contacts provider to group contacts"
-    bug: "481304134"
-    metadata {
-            purpose: PURPOSE_BUGFIX
-        }
-}
-
-flag {
     name: "pause_image_loading_during_fast_scrolling"
     namespace: "profile_experiences"
     description: "Pauses Glide image loading while the scrubber is being used to mitigate memory spikes and restrict binder calls to CP2"

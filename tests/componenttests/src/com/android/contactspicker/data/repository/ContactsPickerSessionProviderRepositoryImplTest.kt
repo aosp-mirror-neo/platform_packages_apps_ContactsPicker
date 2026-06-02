@@ -17,8 +17,12 @@ package com.android.contactspicker.data.repository
 
 import android.app.ActivityManager
 import android.content.Context
+import android.content.flags.Flags
 import android.content.pm.ProviderInfo
 import android.net.Uri
+import android.platform.test.annotations.RequiresFlagsEnabled
+import android.platform.test.flag.junit.CheckFlagsRule
+import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import android.provider.ContactsPickerSessionContract
 import android.test.mock.MockContentResolver
 import com.android.bedstead.nene.TestApis
@@ -27,14 +31,17 @@ import com.google.common.truth.Truth.assertThat
 import java.lang.IllegalArgumentException
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 
+@RequiresFlagsEnabled(Flags.FLAG_ENABLE_SYSTEM_CONTACTS_PICKER)
 @RunWith(JUnit4::class)
 class ContactsPickerSessionProviderRepositoryImplTest {
+    @get:Rule val checkFlagsRule: CheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
     private val mockContext: Context = mock()
     private val fakeContentProvider = FakeContentProvider()
