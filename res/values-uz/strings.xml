@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+/**
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="contacts_picker_app_label" msgid="843637349782778381">"Kontakt tanlagich"</string>
+    <string name="contacts_picker_chooser_activity_title" msgid="2187765291094588596">"Kontakt tanlagich"</string>
+    <string name="contacts_picker_chooser_activity_no_app_can_handle_action" msgid="5179706900892295633">"Bu amalni bajaradigan ilova mavjud emas."</string>
+    <string name="contacts_picker_top_bar_search_placeholder_hint" msgid="327380354282823462">"Qidiruv"</string>
+    <string name="contacts_picker_search_expanded_hint" msgid="5748895040745140240">"Kontaktlarni qidirish"</string>
+    <string name="contacts_picker_top_bar_search_icon_content_description" msgid="176636737534343950">"Qidiruv"</string>
+    <string name="contacts_picker_top_bar_search_clear_text_content_description" msgid="5304568529121015922">"Qidiruv oynasini tozalash"</string>
+    <string name="contacts_picker_top_bar_search_arrow_back_content_description" msgid="5352118000652542537">"Qidiruvni yopish"</string>
+    <string name="contacts_picker_top_bar_more_options_content_description" msgid="3631455099077689243">"Boshqa parametrlar"</string>
+    <string name="contacts_picker_favorites_header" msgid="8832599911501712849">"Sevimlilar"</string>
+    <string name="favorites_header_icon_content_description" msgid="7094941017377292492">"Yulduz belgisi"</string>
+    <string name="emoji_header_icon_content_description" msgid="2926727446702186759">"Tabassum belgisi"</string>
+    <string name="profile_switcher_content_description" msgid="4180951376809274279">"Profilni almashtirish"</string>
+    <string name="scrubber_handle_content_description" msgid="1435669253806161568">"Tezkor varaqlash dastagi"</string>
+    <string name="contact_avatar_profile_picture_content_description" msgid="4077599609642932184">"Kontakt profili rasmi"</string>
+    <string name="contact_avatar_initial_content_description" msgid="8441303818086750337">"Kontakt ismining bosh harflari"</string>
+    <string name="no_name_placeholder" msgid="491336212594465933">"(Ismi koʻrsatilmagan)"</string>
+    <string name="contact_item_expand_button_content_description" msgid="6128012837692026993">"Yoyish"</string>
+    <string name="contact_item_collapse_button_content_description" msgid="6742731080975214281">"Yopish"</string>
+    <string name="contact_item_phone_icon_content_description" msgid="8117150273224121391">"Telefon"</string>
+    <string name="contact_item_email_icon_content_description" msgid="286900034009619231">"Email"</string>
+    <string name="a11y_select_all" msgid="7721156399480254682">"Hammasini tanlash"</string>
+    <string name="a11y_deselect_all" msgid="6535215299362628830">"Hammasini bekor qilish"</string>
+    <string name="contact_item_emails_count" msgid="2351800816629653553">"{count,plural, =1{# ta email manzili}other{# ta email manzili}}"</string>
+    <string name="contact_item_phones_count" msgid="1433705901810867685">"{count,plural, =1{# telefon raqami}other{# telefon raqami}}"</string>
+    <string name="contact_item_emails_selected_count" msgid="5996362003818614724">"{total_count,plural, =1{{selected_count} / # email}other{{selected_count} / # email}}"</string>
+    <string name="contact_item_phones_selected_count" msgid="4762497214231618256">"{total_count,plural, =1{{selected_count} / # telefon raqami}other{{selected_count} / # telefon raqami}}"</string>
+    <string name="contacts_selection_limit_reached_message" msgid="4501460255611012354">"{count,plural, =1{Bir vaqtda faqat # kontakt ulashish mumkin}other{Bir vaqtda faqat # kontakt ulashish mumkin}}"</string>
+    <string name="contact_item_selected_content_description" msgid="2909197675609882501">"%1$s tanlandi"</string>
+    <string name="selection_bottom_bar_clear_button_content_description" msgid="7573236319352718670">"Tanlovni tozalash"</string>
+    <string name="selection_bottom_bar_preview_button_label" msgid="2700542796344166696">"Razm solish"</string>
+    <string name="selection_bottom_bar_preview_button_content_description" msgid="3351966150932170916">"Tanlangan kontaktlarga razm solish"</string>
+    <string name="selection_bottom_bar_back_button_label" msgid="6447375742968584743">"Orqaga"</string>
+    <string name="selection_bottom_bar_done_button_label" msgid="6954303718344998674">"Tayyor"</string>
+    <string name="privacy_banner_description" msgid="8397685763338639247">"%1$s faqat siz tanlagan kontaktlar axborotidan foydalana oladi"</string>
+    <string name="privacy_banner_more_details" msgid="2567058099706516908">"Batafsil"</string>
+    <string name="privacy_banner_dismiss" msgid="3453400533805574139">"Yopish"</string>
+    <string name="title_top_bar_back_button_content_description" msgid="7162880372713819715">"Orqaga"</string>
+    <string name="preview_screen_title" msgid="2852036336424026274">"Razm solish"</string>
+    <string name="preview_screen_content_description" msgid="7475368414223967934">"Tanlangan kontaktlarga razm solish"</string>
+    <string name="default_calling_app_name" msgid="5345125341557406609">"Bu ilova"</string>
+    <string name="privacy_details_menu_label" msgid="497348969731766203">"Kontaktlaringiz maxfiyligi"</string>
+    <string name="no_contacts_title" msgid="9093698629001614808">"Hech qanday kontakt topilmadi"</string>
+    <string name="no_email_contacts_title" msgid="501276640394262467">"Email manziliga ega kontakt yoʻq"</string>
+    <string name="no_phone_contacts_title" msgid="3446367223904876925">"Telefon raqamiga ega kontakt yoʻq"</string>
+    <string name="no_custom_details_contacts_title" msgid="8492259954778971307">"Kerakli axborotga ega kontakt yoʻq"</string>
+    <string name="no_contacts_description" msgid="2146615362021064099">"Qurilmangizda yaratilgan yoki unga import qilingan kontaktlar shu yerda chiqadi"</string>
+    <string name="no_results_found" msgid="8513853958245248109">"Hech narsa topilmadi"</string>
+    <string name="no_results_found_description" msgid="3316948006890920245">"Farqli imlo bilan qidiring"</string>
+    <string name="user_type_personal" msgid="45376141973820399">"Shaxsiy"</string>
+    <string name="user_type_unknown_label" msgid="7034460972310129198">"Notanish foydalanuvchi"</string>
+    <string name="picker_work_profile_paused_title" msgid="1406097130222928887">"Ishga oid ilovalar pauza qilingan"</string>
+    <string name="picker_work_profile_paused_msg" msgid="3470110322422571891">"Bu profil kontaktlarini koʻrish uchun ishga oid ilovalarni davom ettirib, qaytadan urining"</string>
+    <string name="picker_profile_blocked_admin_title" msgid="120810913376185332">"Ruxsatni AT administratori bloklagan"</string>
+    <string name="picker_profile_blocked_admin_msg" msgid="3792456887042138155">"Savollaringiz boʻlsa, ularga murojaat qiling"</string>
+</resources>

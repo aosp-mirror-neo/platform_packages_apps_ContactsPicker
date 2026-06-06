@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+/**
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="privacy_details_top_bar_header" msgid="5184775104564684612">"הפרטיות של אנשי הקשר שלך"</string>
+    <string name="privacy_details_description" msgid="4299567306628059441">"‏אחרי בחירת אנשי הקשר, לאפליקציית %1$s תהיה גישה לפרטים הבאים שלהם ששמורים במכשיר.\n\nאם הפרטים של אנשי  הקשר ישתנו, לאפליקציית %1$s לא תהיה גישה למידע העדכני."</string>
+    <string name="privacy_details_contact_data_fields_list_header" msgid="4492206191032534831">"הפרטים של אנשי הקשר יכולים לכלול:"</string>
+    <string name="privacy_details_data_field_name_header" msgid="3346074098934421249">"שם"</string>
+    <string name="privacy_details_data_field_phone_header" msgid="4186124073450199048">"מספרי טלפון"</string>
+    <string name="privacy_details_data_field_email_header" msgid="1860923612877349209">"כתובות אימייל"</string>
+    <string name="privacy_details_data_field_address_header" msgid="8063949263754924922">"כתובות"</string>
+    <string name="privacy_details_data_field_organization_header" msgid="5452268926445159613">"חברה"</string>
+    <string name="privacy_details_data_field_related_people_header" msgid="3252437046458903319">"אנשים קשורים"</string>
+    <string name="privacy_details_data_field_birthday_header" msgid="2191861462895006673">"יום הולדת"</string>
+    <string name="privacy_details_data_field_website_header" msgid="5699958653736095218">"אתר"</string>
+    <string name="privacy_details_data_field_nickname_header" msgid="1840987586959867318">"כינוי"</string>
+    <string name="privacy_details_data_field_photo_header" msgid="4627205637502914363">"תמונת הפרופיל"</string>
+    <string name="privacy_details_data_field_group_header" msgid="3973522418609162120">"קבוצה של אנשי קשר"</string>
+    <string name="privacy_details_data_field_preferences_header" msgid="6216739370754927166">"חלק מההעדפות ליצירת קשר"</string>
+    <string name="privacy_details_data_field_preferences_description" msgid="3897674838925821716">"למשל אם הוספת את איש הקשר למועדפים ואם השיחות שלו מועברות לתא הקולי"</string>
+</resources>

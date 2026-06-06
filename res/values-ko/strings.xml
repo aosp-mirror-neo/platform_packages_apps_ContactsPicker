@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+/**
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="contacts_picker_app_label" msgid="843637349782778381">"연락처 선택 도구"</string>
+    <string name="contacts_picker_chooser_activity_title" msgid="2187765291094588596">"연락처 선택 도구"</string>
+    <string name="contacts_picker_chooser_activity_no_app_can_handle_action" msgid="5179706900892295633">"이 작업을 처리할 수 있는 애플리케이션이 없습니다."</string>
+    <string name="contacts_picker_top_bar_search_placeholder_hint" msgid="327380354282823462">"검색"</string>
+    <string name="contacts_picker_search_expanded_hint" msgid="5748895040745140240">"연락처 검색"</string>
+    <string name="contacts_picker_top_bar_search_icon_content_description" msgid="176636737534343950">"검색"</string>
+    <string name="contacts_picker_top_bar_search_clear_text_content_description" msgid="5304568529121015922">"검색어 삭제"</string>
+    <string name="contacts_picker_top_bar_search_arrow_back_content_description" msgid="5352118000652542537">"검색 닫기"</string>
+    <string name="contacts_picker_top_bar_more_options_content_description" msgid="3631455099077689243">"옵션 더보기"</string>
+    <string name="contacts_picker_favorites_header" msgid="8832599911501712849">"즐겨찾기"</string>
+    <string name="favorites_header_icon_content_description" msgid="7094941017377292492">"별표 아이콘"</string>
+    <string name="emoji_header_icon_content_description" msgid="2926727446702186759">"스마일 아이콘"</string>
+    <string name="profile_switcher_content_description" msgid="4180951376809274279">"프로필 전환"</string>
+    <string name="scrubber_handle_content_description" msgid="1435669253806161568">"빠른 스크롤러 핸들"</string>
+    <string name="contact_avatar_profile_picture_content_description" msgid="4077599609642932184">"연락처 프로필 사진"</string>
+    <string name="contact_avatar_initial_content_description" msgid="8441303818086750337">"연락처 이니셜"</string>
+    <string name="no_name_placeholder" msgid="491336212594465933">"(이름 없음)"</string>
+    <string name="contact_item_expand_button_content_description" msgid="6128012837692026993">"펼치기"</string>
+    <string name="contact_item_collapse_button_content_description" msgid="6742731080975214281">"접기"</string>
+    <string name="contact_item_phone_icon_content_description" msgid="8117150273224121391">"전화"</string>
+    <string name="contact_item_email_icon_content_description" msgid="286900034009619231">"이메일"</string>
+    <string name="a11y_select_all" msgid="7721156399480254682">"모두 선택"</string>
+    <string name="a11y_deselect_all" msgid="6535215299362628830">"모두 선택 해제"</string>
+    <string name="contact_item_emails_count" msgid="2351800816629653553">"{count,plural, =1{이메일 주소 #개}other{이메일 주소 #개}}"</string>
+    <string name="contact_item_phones_count" msgid="1433705901810867685">"{count,plural, =1{전화번호 #개}other{전화번호 #개}}"</string>
+    <string name="contact_item_emails_selected_count" msgid="5996362003818614724">"{total_count,plural, =1{이메일 #개 중 {selected_count}개}other{이메일 #개 중 {selected_count}개}}"</string>
+    <string name="contact_item_phones_selected_count" msgid="4762497214231618256">"{total_count,plural, =1{전화번호 #개 중 {selected_count}개}other{전화번호 #개 중 {selected_count}개}}"</string>
+    <string name="contacts_selection_limit_reached_message" msgid="4501460255611012354">"{count,plural, =1{한 번에 연락처 #개만 공유할 수 있습니다.}other{한 번에 연락처 #개만 공유할 수 있습니다.}}"</string>
+    <string name="contact_item_selected_content_description" msgid="2909197675609882501">"%1$s개 선택됨"</string>
+    <string name="selection_bottom_bar_clear_button_content_description" msgid="7573236319352718670">"선택 사항 삭제"</string>
+    <string name="selection_bottom_bar_preview_button_label" msgid="2700542796344166696">"미리보기"</string>
+    <string name="selection_bottom_bar_preview_button_content_description" msgid="3351966150932170916">"선택한 연락처 미리보기"</string>
+    <string name="selection_bottom_bar_back_button_label" msgid="6447375742968584743">"뒤로"</string>
+    <string name="selection_bottom_bar_done_button_label" msgid="6954303718344998674">"완료"</string>
+    <string name="privacy_banner_description" msgid="8397685763338639247">"%1$s 앱이 내가 선택한 연락처의 정보에만 액세스합니다."</string>
+    <string name="privacy_banner_more_details" msgid="2567058099706516908">"세부정보 더보기"</string>
+    <string name="privacy_banner_dismiss" msgid="3453400533805574139">"닫기"</string>
+    <string name="title_top_bar_back_button_content_description" msgid="7162880372713819715">"뒤로"</string>
+    <string name="preview_screen_title" msgid="2852036336424026274">"미리보기"</string>
+    <string name="preview_screen_content_description" msgid="7475368414223967934">"선택한 연락처 미리보기"</string>
+    <string name="default_calling_app_name" msgid="5345125341557406609">"이 앱"</string>
+    <string name="privacy_details_menu_label" msgid="497348969731766203">"연락처 개인 정보 보호"</string>
+    <string name="no_contacts_title" msgid="9093698629001614808">"연락처 없음"</string>
+    <string name="no_email_contacts_title" msgid="501276640394262467">"이메일 주소가 있는 연락처 없음"</string>
+    <string name="no_phone_contacts_title" msgid="3446367223904876925">"전화번호가 있는 연락처 없음"</string>
+    <string name="no_custom_details_contacts_title" msgid="8492259954778971307">"필수 정보가 있는 연락처 없음"</string>
+    <string name="no_contacts_description" msgid="2146615362021064099">"이 기기에서 생성하거나 기기로 가져온 연락처가 여기에 표시됩니다."</string>
+    <string name="no_results_found" msgid="8513853958245248109">"검색 결과 없음"</string>
+    <string name="no_results_found_description" msgid="3316948006890920245">"철자를 변경하여 검색해 보세요"</string>
+    <string name="user_type_personal" msgid="45376141973820399">"개인"</string>
+    <string name="user_type_unknown_label" msgid="7034460972310129198">"알 수 없는 사용자"</string>
+    <string name="picker_work_profile_paused_title" msgid="1406097130222928887">"업무용 앱이 일시중지됨"</string>
+    <string name="picker_work_profile_paused_msg" msgid="3470110322422571891">"이 프로필의 연락처를 보려면 업무용 앱을 재개한 후 다시 시도하세요."</string>
+    <string name="picker_profile_blocked_admin_title" msgid="120810913376185332">"IT 관리자가 액세스를 차단했습니다"</string>
+    <string name="picker_profile_blocked_admin_msg" msgid="3792456887042138155">"궁금한 점이 있으면 관리자에게 문의하세요"</string>
+</resources>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+/**
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="contacts_picker_app_label" msgid="843637349782778381">"සම්බන්ධතා තෝරකය"</string>
+    <string name="contacts_picker_chooser_activity_title" msgid="2187765291094588596">"සම්බන්ධතා තෝරකය"</string>
+    <string name="contacts_picker_chooser_activity_no_app_can_handle_action" msgid="5179706900892295633">"කිසිම යෙදුමකට මෙම ක්‍රියාව හැසිරවිය නොහැක."</string>
+    <string name="contacts_picker_top_bar_search_placeholder_hint" msgid="327380354282823462">"සෙවීම"</string>
+    <string name="contacts_picker_search_expanded_hint" msgid="5748895040745140240">"ඔබේ සම්බන්ධතා සොයන්න"</string>
+    <string name="contacts_picker_top_bar_search_icon_content_description" msgid="176636737534343950">"සෙවීම"</string>
+    <string name="contacts_picker_top_bar_search_clear_text_content_description" msgid="5304568529121015922">"සෙවීම් පාඨය හිස් කරන්න"</string>
+    <string name="contacts_picker_top_bar_search_arrow_back_content_description" msgid="5352118000652542537">"සෙවීම වසන්න"</string>
+    <string name="contacts_picker_top_bar_more_options_content_description" msgid="3631455099077689243">"තවත් විකල්ප"</string>
+    <string name="contacts_picker_favorites_header" msgid="8832599911501712849">"ප්‍රියතම"</string>
+    <string name="favorites_header_icon_content_description" msgid="7094941017377292492">"තරු නිරූපකය"</string>
+    <string name="emoji_header_icon_content_description" msgid="2926727446702186759">"සතුටු මුහුණ නිරූපකය"</string>
+    <string name="profile_switcher_content_description" msgid="4180951376809274279">"පැතිකඩ මාරු කරන්න"</string>
+    <string name="scrubber_handle_content_description" msgid="1435669253806161568">"වේගවත් අනුචලන හසුරුව"</string>
+    <string name="contact_avatar_profile_picture_content_description" msgid="4077599609642932184">"සම්බන්ධතා පැතිකඩ පින්තූරය"</string>
+    <string name="contact_avatar_initial_content_description" msgid="8441303818086750337">"සම්බන්ධතා මුලකුරු"</string>
+    <string name="no_name_placeholder" msgid="491336212594465933">"(නමක් නැත)"</string>
+    <string name="contact_item_expand_button_content_description" msgid="6128012837692026993">"දිග හරින්න"</string>
+    <string name="contact_item_collapse_button_content_description" msgid="6742731080975214281">"හකුළන්න"</string>
+    <string name="contact_item_phone_icon_content_description" msgid="8117150273224121391">"දුරකථනය"</string>
+    <string name="contact_item_email_icon_content_description" msgid="286900034009619231">"ඉ-තැපෑල"</string>
+    <string name="a11y_select_all" msgid="7721156399480254682">"සියල්ල තෝරන්න"</string>
+    <string name="a11y_deselect_all" msgid="6535215299362628830">"සියල්ල නොතෝරන්න"</string>
+    <string name="contact_item_emails_count" msgid="2351800816629653553">"{count,plural, =1{# ඉ-තැපැල් ලිපිනයක්}one{ඉ-තැපැල් ලිපින #ක්}other{ඉ-තැපැල් ලිපින #ක්}}"</string>
+    <string name="contact_item_phones_count" msgid="1433705901810867685">"{count,plural, =1{# දුරකථන අංකයක්}one{දුරකථන අංක #ක්}other{දුරකථන අංක #ක්}}"</string>
+    <string name="contact_item_emails_selected_count" msgid="5996362003818614724">"{total_count,plural, =1{ඉ-තැපැල් #න් {selected_count}ක්}one{ඉ-තැපැල් #න් {selected_count}ක්}other{ඉ-තැපැල් #න් {selected_count}ක්}}"</string>
+    <string name="contact_item_phones_selected_count" msgid="4762497214231618256">"{total_count,plural, =1{දුරකථන අංක #න් {selected_count}ක්}one{දුරකථන අංක #න් {selected_count}ක්}other{දුරකථන අංක #න් {selected_count}ක්}}"</string>
+    <string name="contacts_selection_limit_reached_message" msgid="4501460255611012354">"{count,plural, =1{වරකට බෙදා ගත හැක්කේ # සම්බන්ධතාවක් පමණි}one{වරකට සම්බන්ධතා #ක් පමණක් බෙදා ගත හැක}other{වරකට සම්බන්ධතා #ක් පමණක් බෙදා ගත හැක}}"</string>
+    <string name="contact_item_selected_content_description" msgid="2909197675609882501">"%1$s තෝරන ලදි"</string>
+    <string name="selection_bottom_bar_clear_button_content_description" msgid="7573236319352718670">"තේරීම හිස් කරන්න"</string>
+    <string name="selection_bottom_bar_preview_button_label" msgid="2700542796344166696">"පෙරදසුන"</string>
+    <string name="selection_bottom_bar_preview_button_content_description" msgid="3351966150932170916">"තෝරාගත් සම්බන්ධතා පෙරදසුන් කරන්න"</string>
+    <string name="selection_bottom_bar_back_button_label" msgid="6447375742968584743">"ආපසු"</string>
+    <string name="selection_bottom_bar_done_button_label" msgid="6954303718344998674">"නිමයි"</string>
+    <string name="privacy_banner_description" msgid="8397685763338639247">"%1$s හට ඔබ තෝරන සම්බන්ධතා වලින් තතු වෙත පමණක් ප්‍රවේශය ඇත"</string>
+    <string name="privacy_banner_more_details" msgid="2567058099706516908">"වැඩි විස්තර"</string>
+    <string name="privacy_banner_dismiss" msgid="3453400533805574139">"අස් කරන්න"</string>
+    <string name="title_top_bar_back_button_content_description" msgid="7162880372713819715">"ආපසු"</string>
+    <string name="preview_screen_title" msgid="2852036336424026274">"පෙරදසුන"</string>
+    <string name="preview_screen_content_description" msgid="7475368414223967934">"තෝරාගත් සම්බන්ධතාවල පෙරදසුන"</string>
+    <string name="default_calling_app_name" msgid="5345125341557406609">"මෙම යෙදුම"</string>
+    <string name="privacy_details_menu_label" msgid="497348969731766203">"ඔබේ සම්බන්ධතාවල පෞද්ගලිකත්වය"</string>
+    <string name="no_contacts_title" msgid="9093698629001614808">"තවම සම්බන්ධතා නොමැත"</string>
+    <string name="no_email_contacts_title" msgid="501276640394262467">"ඉ-තැපැල් ලිපින සහිත සම්බන්ධතා නැත"</string>
+    <string name="no_phone_contacts_title" msgid="3446367223904876925">"දුරකථන අංක සහිත සම්බන්ධතා නැත"</string>
+    <string name="no_custom_details_contacts_title" msgid="8492259954778971307">"අවශ්‍ය තතු සහිත සම්බන්ධතා නැත"</string>
+    <string name="no_contacts_description" msgid="2146615362021064099">"ඔබ ඔබේ උපාංගයට සාදන හෝ ආයාත කරන සම්බන්ධතා මෙහි දිස් වනු ඇත"</string>
+    <string name="no_results_found" msgid="8513853958245248109">"ප්‍රතිඵල හමු නොවීය"</string>
+    <string name="no_results_found_description" msgid="3316948006890920245">"වෙනස් අක්ෂර වින්‍යාසයක් සමග සෙවීමට උත්සාහ කරන්න"</string>
+    <string name="user_type_personal" msgid="45376141973820399">"පුද්ගලික"</string>
+    <string name="user_type_unknown_label" msgid="7034460972310129198">"නොදන්නා පරිශීලක"</string>
+    <string name="picker_work_profile_paused_title" msgid="1406097130222928887">"කාර්යාල යෙදුම් විරාම කර ඇත"</string>
+    <string name="picker_work_profile_paused_msg" msgid="3470110322422571891">"මෙම පැතිකඩ සඳහා සම්බන්ධතා බැලීමට, කාර්යාල යෙදුම් විරාම නොකර නැවත උත්සාහ කරන්න"</string>
+    <string name="picker_profile_blocked_admin_title" msgid="120810913376185332">"ඔබේ IT පරිපාලක විසින් ප්‍රවේශය අවහිර කර ඇත"</string>
+    <string name="picker_profile_blocked_admin_msg" msgid="3792456887042138155">"ඔබට කිසියම් ප්‍රශ්නයක් ඇත්නම් ඔවුන්ව සම්බන්ධ කර ගන්න"</string>
+</resources>

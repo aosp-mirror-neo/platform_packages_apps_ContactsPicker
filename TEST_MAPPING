@@ -1,0 +1,25 @@
+{
+  "presubmit": [
+    {
+      "name": "ContactsPickerComponentTests",
+      "options": [
+              {
+                "exclude-annotation": "androidx.test.filters.LargeTest"
+              },
+              {
+                "exclude-annotation": "org.junit.Ignore"
+              }
+            ]
+    }
+  ],
+  "postsubmit": [
+    {
+          "name": "ContactsPickerComponentTests",
+          "options": [
+            {
+              "include-annotation": "androidx.test.filters.LargeTest"
+            }
+          ]
+        }
+  ]
+}

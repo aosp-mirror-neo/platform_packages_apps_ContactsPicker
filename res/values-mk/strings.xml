@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+/**
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="contacts_picker_app_label" msgid="843637349782778381">"Избирач на контакти"</string>
+    <string name="contacts_picker_chooser_activity_title" msgid="2187765291094588596">"Избирач на контакти"</string>
+    <string name="contacts_picker_chooser_activity_no_app_can_handle_action" msgid="5179706900892295633">"Нема апликација што може да го изврши дејствово."</string>
+    <string name="contacts_picker_top_bar_search_placeholder_hint" msgid="327380354282823462">"Пребарај"</string>
+    <string name="contacts_picker_search_expanded_hint" msgid="5748895040745140240">"Пребарајте ги контактите"</string>
+    <string name="contacts_picker_top_bar_search_icon_content_description" msgid="176636737534343950">"Пребарај"</string>
+    <string name="contacts_picker_top_bar_search_clear_text_content_description" msgid="5304568529121015922">"Избришете го текстот за пребарување"</string>
+    <string name="contacts_picker_top_bar_search_arrow_back_content_description" msgid="5352118000652542537">"Затворете го пребарувањето"</string>
+    <string name="contacts_picker_top_bar_more_options_content_description" msgid="3631455099077689243">"Повеќе опции"</string>
+    <string name="contacts_picker_favorites_header" msgid="8832599911501712849">"Омилени"</string>
+    <string name="favorites_header_icon_content_description" msgid="7094941017377292492">"Икона за ѕвезда"</string>
+    <string name="emoji_header_icon_content_description" msgid="2926727446702186759">"Икона за насмевка"</string>
+    <string name="profile_switcher_content_description" msgid="4180951376809274279">"Променете го профилот"</string>
+    <string name="scrubber_handle_content_description" msgid="1435669253806161568">"Рачка за брзо лизгање"</string>
+    <string name="contact_avatar_profile_picture_content_description" msgid="4077599609642932184">"Профилна слика на контактот"</string>
+    <string name="contact_avatar_initial_content_description" msgid="8441303818086750337">"Иницијал на контактот"</string>
+    <string name="no_name_placeholder" msgid="491336212594465933">"(Нема име)"</string>
+    <string name="contact_item_expand_button_content_description" msgid="6128012837692026993">"Прошири"</string>
+    <string name="contact_item_collapse_button_content_description" msgid="6742731080975214281">"Собери"</string>
+    <string name="contact_item_phone_icon_content_description" msgid="8117150273224121391">"Телефон"</string>
+    <string name="contact_item_email_icon_content_description" msgid="286900034009619231">"Е-пошта"</string>
+    <string name="a11y_select_all" msgid="7721156399480254682">"Избери ги сите"</string>
+    <string name="a11y_deselect_all" msgid="6535215299362628830">"Поништи го изборот на сите"</string>
+    <string name="contact_item_emails_count" msgid="2351800816629653553">"{count,plural, =1{# адреса на е-пошта}one{# адреса на е-пошта}other{# адреси на е-пошта}}"</string>
+    <string name="contact_item_phones_count" msgid="1433705901810867685">"{count,plural, =1{# телефонски број}one{# телефонски број}other{# телефонски броеви}}"</string>
+    <string name="contact_item_emails_selected_count" msgid="5996362003818614724">"{total_count,plural, =1{{selected_count} од # е-пошта}one{{selected_count} од # е-пошта}other{{selected_count} од # е-пошти}}"</string>
+    <string name="contact_item_phones_selected_count" msgid="4762497214231618256">"{total_count,plural, =1{{selected_count} од # телефонски број}one{{selected_count} од # телефонски број}other{{selected_count} од # телефонски броеви}}"</string>
+    <string name="contacts_selection_limit_reached_message" msgid="4501460255611012354">"{count,plural, =1{Може да се сподели # контакт одеднаш}one{Може да се споделат # контакт одеднаш}other{Може да се споделат # контакти одеднаш}}"</string>
+    <string name="contact_item_selected_content_description" msgid="2909197675609882501">"Се избра %1$s"</string>
+    <string name="selection_bottom_bar_clear_button_content_description" msgid="7573236319352718670">"Поништете го изборот"</string>
+    <string name="selection_bottom_bar_preview_button_label" msgid="2700542796344166696">"Прегледај"</string>
+    <string name="selection_bottom_bar_preview_button_content_description" msgid="3351966150932170916">"Прегледајте ги избраните контакти"</string>
+    <string name="selection_bottom_bar_back_button_label" msgid="6447375742968584743">"Назад"</string>
+    <string name="selection_bottom_bar_done_button_label" msgid="6954303718344998674">"Готово"</string>
+    <string name="privacy_banner_description" msgid="8397685763338639247">"%1$s ќе има пристап само до податоците од контактите што ќе ги изберете"</string>
+    <string name="privacy_banner_more_details" msgid="2567058099706516908">"Повеќе детали"</string>
+    <string name="privacy_banner_dismiss" msgid="3453400533805574139">"Отфрли"</string>
+    <string name="title_top_bar_back_button_content_description" msgid="7162880372713819715">"Назад"</string>
+    <string name="preview_screen_title" msgid="2852036336424026274">"Преглед"</string>
+    <string name="preview_screen_content_description" msgid="7475368414223967934">"Преглед на избраните контакти"</string>
+    <string name="default_calling_app_name" msgid="5345125341557406609">"Оваа апликација"</string>
+    <string name="privacy_details_menu_label" msgid="497348969731766203">"Приватноста на вашите контакти"</string>
+    <string name="no_contacts_title" msgid="9093698629001614808">"Сѐ уште нема контакти"</string>
+    <string name="no_email_contacts_title" msgid="501276640394262467">"Нема контакти со адреси на е-пошта"</string>
+    <string name="no_phone_contacts_title" msgid="3446367223904876925">"Нема контакти со телефонски броеви"</string>
+    <string name="no_custom_details_contacts_title" msgid="8492259954778971307">"Нема контакти со потребните податоци"</string>
+    <string name="no_contacts_description" msgid="2146615362021064099">"Контактите што ќе ги создадете или ќе ги увезете на вашиот уред ќе се прикажат тука"</string>
+    <string name="no_results_found" msgid="8513853958245248109">"Не се најдени резултати"</string>
+    <string name="no_results_found_description" msgid="3316948006890920245">"Обидете се да пребарате со други зборови"</string>
+    <string name="user_type_personal" msgid="45376141973820399">"Лични"</string>
+    <string name="user_type_unknown_label" msgid="7034460972310129198">"Непознат корисник"</string>
+    <string name="picker_work_profile_paused_title" msgid="1406097130222928887">"Работните апликации се паузирани"</string>
+    <string name="picker_work_profile_paused_msg" msgid="3470110322422571891">"За да ги прегледате контактите за профилов, отпаузирајте ги работните апликации и обидете се повторно"</string>
+    <string name="picker_profile_blocked_admin_title" msgid="120810913376185332">"Пристапот е блокиран од IT-администраторот"</string>
+    <string name="picker_profile_blocked_admin_msg" msgid="3792456887042138155">"Контактирајте со него ако имате прашања"</string>
+</resources>

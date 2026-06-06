@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+/**
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="contacts_picker_app_label" msgid="843637349782778381">"ಸಂಪರ್ಕಗಳ ಪಿಕರ್"</string>
+    <string name="contacts_picker_chooser_activity_title" msgid="2187765291094588596">"ಸಂಪರ್ಕಗಳ ಪಿಕರ್"</string>
+    <string name="contacts_picker_chooser_activity_no_app_can_handle_action" msgid="5179706900892295633">"ಯಾವುದೇ ಆ್ಯಪ್‌ ಈ ಕ್ರಿಯೆ ನಿರ್ವಹಿಸುವುದಿಲ್ಲ."</string>
+    <string name="contacts_picker_top_bar_search_placeholder_hint" msgid="327380354282823462">"ಹುಡುಕಿ"</string>
+    <string name="contacts_picker_search_expanded_hint" msgid="5748895040745140240">"ನಿಮ್ಮ ಸಂಪರ್ಕಗಳನ್ನು ಹುಡುಕಿ"</string>
+    <string name="contacts_picker_top_bar_search_icon_content_description" msgid="176636737534343950">"ಹುಡುಕಿ"</string>
+    <string name="contacts_picker_top_bar_search_clear_text_content_description" msgid="5304568529121015922">"ಹುಡುಕಾಟ ಪಠ್ಯವನ್ನು ತೆರವುಗೊಳಿಸಿ"</string>
+    <string name="contacts_picker_top_bar_search_arrow_back_content_description" msgid="5352118000652542537">"ಹುಡುಕಾಟವನ್ನು ಮುಚ್ಚಿರಿ"</string>
+    <string name="contacts_picker_top_bar_more_options_content_description" msgid="3631455099077689243">"ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು"</string>
+    <string name="contacts_picker_favorites_header" msgid="8832599911501712849">"ಮೆಚ್ಚಿನವುಗಳು"</string>
+    <string name="favorites_header_icon_content_description" msgid="7094941017377292492">"ನಕ್ಷತ್ರ ಐಕಾನ್"</string>
+    <string name="emoji_header_icon_content_description" msgid="2926727446702186759">"ನಗು ಎಂಬುದನ್ನು ಸೂಚಿಸುವ ಐಕಾನ್"</string>
+    <string name="profile_switcher_content_description" msgid="4180951376809274279">"ಪ್ರೊಫೈಲ್ ಅನ್ನು ಬದಲಿಸಿ"</string>
+    <string name="scrubber_handle_content_description" msgid="1435669253806161568">"ಫಾಸ್ಟ್ ಸ್ಕ್ರಾಲರ್ ಹ್ಯಾಂಡಲ್"</string>
+    <string name="contact_avatar_profile_picture_content_description" msgid="4077599609642932184">"ಸಂಪರ್ಕದ ಪ್ರೊಫೈಲ್ ಚಿತ್ರ"</string>
+    <string name="contact_avatar_initial_content_description" msgid="8441303818086750337">"ಸಂಪರ್ಕದ ಮೊದಲ ಅಕ್ಷರ"</string>
+    <string name="no_name_placeholder" msgid="491336212594465933">"(ಯಾವುದೇ ಹೆಸರಿಲ್ಲ)"</string>
+    <string name="contact_item_expand_button_content_description" msgid="6128012837692026993">"ವಿಸ್ತೃತಗೊಳಿಸಿ"</string>
+    <string name="contact_item_collapse_button_content_description" msgid="6742731080975214281">"ಕುಗ್ಗಿಸಿ"</string>
+    <string name="contact_item_phone_icon_content_description" msgid="8117150273224121391">"ಫೋನ್"</string>
+    <string name="contact_item_email_icon_content_description" msgid="286900034009619231">"ಇಮೇಲ್"</string>
+    <string name="a11y_select_all" msgid="7721156399480254682">"ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"</string>
+    <string name="a11y_deselect_all" msgid="6535215299362628830">"ಎಲ್ಲಾ ಆಯ್ಕೆಯನ್ನು ರದ್ದುಮಾಡಿ"</string>
+    <string name="contact_item_emails_count" msgid="2351800816629653553">"{count,plural, =1{# ಇಮೇಲ್ ವಿಳಾಸ}one{# ಇಮೇಲ್ ವಿಳಾಸಗಳು}other{# ಇಮೇಲ್ ವಿಳಾಸಗಳು}}"</string>
+    <string name="contact_item_phones_count" msgid="1433705901810867685">"{count,plural, =1{# ಫೋನ್ ಸಂಖ್ಯೆ}one{# ಫೋನ್ ಸಂಖ್ಯೆಗಳು}other{# ಫೋನ್ ಸಂಖ್ಯೆಗಳು}}"</string>
+    <string name="contact_item_emails_selected_count" msgid="5996362003818614724">"{total_count,plural, =1{# ರಲ್ಲಿ {selected_count} ಇಮೇಲ್}one{# ರಲ್ಲಿ {selected_count} ಇಮೇಲ್‌ಗಳು}other{# ರಲ್ಲಿ {selected_count} ಇಮೇಲ್‌ಗಳು}}"</string>
+    <string name="contact_item_phones_selected_count" msgid="4762497214231618256">"{total_count,plural, =1{# ರಲ್ಲಿ {selected_count} ಫೋನ್ ಸಂಖ್ಯೆ}one{# ರಲ್ಲಿ {selected_count} ಫೋನ್ ಸಂಖ್ಯೆಗಳು}other{# ರಲ್ಲಿ {selected_count} ಫೋನ್ ಸಂಖ್ಯೆಗಳು}}"</string>
+    <string name="contacts_selection_limit_reached_message" msgid="4501460255611012354">"{count,plural, =1{ಒಂದು ಬಾರಿಗೆ # ಸಂಪರ್ಕವನ್ನು ಮಾತ್ರ ಹಂಚಿಕೊಳ್ಳಬಹುದು}one{ಒಂದು ಬಾರಿಗೆ # ಸಂಪರ್ಕಗಳನ್ನು ಮಾತ್ರ ಹಂಚಿಕೊಳ್ಳಬಹುದು}other{ಒಂದು ಬಾರಿಗೆ # ಸಂಪರ್ಕಗಳನ್ನು ಮಾತ್ರ ಹಂಚಿಕೊಳ್ಳಬಹುದು}}"</string>
+    <string name="contact_item_selected_content_description" msgid="2909197675609882501">"%1$s ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ"</string>
+    <string name="selection_bottom_bar_clear_button_content_description" msgid="7573236319352718670">"ಆಯ್ಕೆಯನ್ನು ತೆರವುಗೊಳಿಸಿ"</string>
+    <string name="selection_bottom_bar_preview_button_label" msgid="2700542796344166696">"ಪೂರ್ವವೀಕ್ಷಣೆ"</string>
+    <string name="selection_bottom_bar_preview_button_content_description" msgid="3351966150932170916">"ಆಯ್ಕೆಮಾಡಿದ ಸಂಪರ್ಕಗಳ ಪೂರ್ವವೀಕ್ಷಣೆ ಮಾಡಿ"</string>
+    <string name="selection_bottom_bar_back_button_label" msgid="6447375742968584743">"ಹಿಂದಕ್ಕೆ"</string>
+    <string name="selection_bottom_bar_done_button_label" msgid="6954303718344998674">"ಮುಗಿದಿದೆ"</string>
+    <string name="privacy_banner_description" msgid="8397685763338639247">"ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಸಂಪರ್ಕಗಳ ಮಾಹಿತಿಗೆ ಮಾತ್ರ %1$s ಆ್ಯಕ್ಸೆಸ್ ಅನ್ನು ಹೊಂದಿರುತ್ತದೆ"</string>
+    <string name="privacy_banner_more_details" msgid="2567058099706516908">"ಇನ್ನಷ್ಟು ವಿವರಗಳು"</string>
+    <string name="privacy_banner_dismiss" msgid="3453400533805574139">"ವಜಾಗೊಳಿಸಿ"</string>
+    <string name="title_top_bar_back_button_content_description" msgid="7162880372713819715">"ಹಿಂದಕ್ಕೆ"</string>
+    <string name="preview_screen_title" msgid="2852036336424026274">"ಪೂರ್ವವೀಕ್ಷಣೆ"</string>
+    <string name="preview_screen_content_description" msgid="7475368414223967934">"ಆಯ್ಕೆಮಾಡಿದ ಸಂಪರ್ಕಗಳ ಪೂರ್ವವೀಕ್ಷಣೆ"</string>
+    <string name="default_calling_app_name" msgid="5345125341557406609">"ಈ ಆ್ಯಪ್"</string>
+    <string name="privacy_details_menu_label" msgid="497348969731766203">"ನಿಮ್ಮ ಸಂಪರ್ಕಗಳ ಗೌಪ್ಯತೆ"</string>
+    <string name="no_contacts_title" msgid="9093698629001614808">"ಇನ್ನೂ ಯಾವುದೇ ಸಂಪರ್ಕಗಳನ್ನು ಹೊಂದಿಲ್ಲ"</string>
+    <string name="no_email_contacts_title" msgid="501276640394262467">"ಇಮೇಲ್ ವಿಳಾಸ ಹೊಂದಿರುವ ಯಾವುದೇ ಸಂಪರ್ಕಗಳಿಲ್ಲ"</string>
+    <string name="no_phone_contacts_title" msgid="3446367223904876925">"ಫೋನ್‌ ಸಂಖ್ಯೆ ಇರುವ ಯಾವುದೇ ಸಂಪರ್ಕಗಳಿಲ್ಲ"</string>
+    <string name="no_custom_details_contacts_title" msgid="8492259954778971307">"ಅಗತ್ಯ ಮಾಹಿತಿ ಇರುವ ಯಾವುದೇ ಸಂಪರ್ಕಗಳಿಲ್ಲ"</string>
+    <string name="no_contacts_description" msgid="2146615362021064099">"ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ನೀವು ರಚಿಸುವ ಅಥವಾ ಇಂಪೋರ್ಟ್ ಮಾಡುವ ಸಂಪರ್ಕಗಳು ಇಲ್ಲಿ ಗೋಚರಿಸುತ್ತವೆ"</string>
+    <string name="no_results_found" msgid="8513853958245248109">"ಯಾವುದೇ ಫಲಿತಾಂಶಗಳು ಕಂಡುಬಂದಿಲ್ಲ"</string>
+    <string name="no_results_found_description" msgid="3316948006890920245">"ಬೇರೆ ಕಾಗುಣಿತದೊಂದಿಗೆ ಹುಡುಕಲು ಪ್ರಯತ್ನಿಸಿ"</string>
+    <string name="user_type_personal" msgid="45376141973820399">"ವೈಯಕ್ತಿಕ"</string>
+    <string name="user_type_unknown_label" msgid="7034460972310129198">"ಅಪರಿಚಿತ ಬಳಕೆದಾರರು"</string>
+    <string name="picker_work_profile_paused_title" msgid="1406097130222928887">"ಕೆಲಸಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಆ್ಯಪ್‌ಗಳನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ"</string>
+    <string name="picker_work_profile_paused_msg" msgid="3470110322422571891">"ಈ ಪ್ರೊಫೈಲ್‌ಗಾಗಿ ಸಂಪರ್ಕಗಳನ್ನು ವೀಕ್ಷಿಸಲು, ಕೆಲಸಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಆ್ಯಪ್‌ಗಳನ್ನು ಮತ್ತೆ ಶುರು ಮಾಡಿ ಹಾಗೂ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"</string>
+    <string name="picker_profile_blocked_admin_title" msgid="120810913376185332">"ನಿಮ್ಮ IT ನಿರ್ವಾಹಕರು ಆ್ಯಕ್ಸೆಸ್ ಅನ್ನು ನಿರ್ಬಂಧಿಸಿದ್ದಾರೆ"</string>
+    <string name="picker_profile_blocked_admin_msg" msgid="3792456887042138155">"ಯಾವುದೇ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ ಅವರನ್ನು ಸಂಪರ್ಕಿಸಿ"</string>
+</resources>

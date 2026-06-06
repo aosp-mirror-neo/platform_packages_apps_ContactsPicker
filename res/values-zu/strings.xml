@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+/**
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="contacts_picker_app_label" msgid="843637349782778381">"Isikhethi Soxhumana Nabo"</string>
+    <string name="contacts_picker_chooser_activity_title" msgid="2187765291094588596">"Isikhethi Soxhumana Nabo"</string>
+    <string name="contacts_picker_chooser_activity_no_app_can_handle_action" msgid="5179706900892295633">"Ayikho i-application engaphatha lesi senzo."</string>
+    <string name="contacts_picker_top_bar_search_placeholder_hint" msgid="327380354282823462">"Sesha"</string>
+    <string name="contacts_picker_search_expanded_hint" msgid="5748895040745140240">"Sesha oxhumana nabo"</string>
+    <string name="contacts_picker_top_bar_search_icon_content_description" msgid="176636737534343950">"Sesha"</string>
+    <string name="contacts_picker_top_bar_search_clear_text_content_description" msgid="5304568529121015922">"Sula umbhalo wosesho"</string>
+    <string name="contacts_picker_top_bar_search_arrow_back_content_description" msgid="5352118000652542537">"Vala usesho"</string>
+    <string name="contacts_picker_top_bar_more_options_content_description" msgid="3631455099077689243">"Okungakhethwa kukho okuningi"</string>
+    <string name="contacts_picker_favorites_header" msgid="8832599911501712849">"Izintandokazi"</string>
+    <string name="favorites_header_icon_content_description" msgid="7094941017377292492">"Isithonjana senkanyezi"</string>
+    <string name="emoji_header_icon_content_description" msgid="2926727446702186759">"Isithonjana sokumomotheka"</string>
+    <string name="profile_switcher_content_description" msgid="4180951376809274279">"Shintsha iphrofayela"</string>
+    <string name="scrubber_handle_content_description" msgid="1435669253806161568">"Isibambi se-scroller esisheshayo"</string>
+    <string name="contact_avatar_profile_picture_content_description" msgid="4077599609642932184">"Isithombe sephrofayela yoxhumana naye"</string>
+    <string name="contact_avatar_initial_content_description" msgid="8441303818086750337">"Izinhlamvu zokuqala zegama loxhumana naye"</string>
+    <string name="no_name_placeholder" msgid="491336212594465933">"(Alikho igama)"</string>
+    <string name="contact_item_expand_button_content_description" msgid="6128012837692026993">"Nweba"</string>
+    <string name="contact_item_collapse_button_content_description" msgid="6742731080975214281">"Goqa"</string>
+    <string name="contact_item_phone_icon_content_description" msgid="8117150273224121391">"Ifoni"</string>
+    <string name="contact_item_email_icon_content_description" msgid="286900034009619231">"I-imeyili"</string>
+    <string name="a11y_select_all" msgid="7721156399480254682">"Khetha konke"</string>
+    <string name="a11y_deselect_all" msgid="6535215299362628830">"Susa ukukhetha konke"</string>
+    <string name="contact_item_emails_count" msgid="2351800816629653553">"{count,plural, =1{Ikheli le-imeyili eli-#}one{Amakheli we-imeyili angu-#}other{Amakheli we-imeyili angu-#}}"</string>
+    <string name="contact_item_phones_count" msgid="1433705901810867685">"{count,plural, =1{Inombolo yefoni engu-#}one{Izinombolo zefoni ezingu-#}other{Izinombolo zefoni ezingu-#}}"</string>
+    <string name="contact_item_emails_selected_count" msgid="5996362003818614724">"{total_count,plural, =1{I-imeyili engu-{selected_count} kwangu-#}one{Ama-imeyili angu-{selected_count} kwangu-#}other{Ama-imeyili angu-{selected_count} kwangu-#}}"</string>
+    <string name="contact_item_phones_selected_count" msgid="4762497214231618256">"{total_count,plural, =1{Inombolo yefoni engu-{selected_count} kwezingu-#}one{Izinombolo zefoni ezingu-{selected_count} kwezingu-#}other{Izinombolo zefoni ezingu-{selected_count} kwezingu-#}}"</string>
+    <string name="contacts_selection_limit_reached_message" msgid="4501460255611012354">"{count,plural, =1{Ungabelana ngoxhumana naye o-# kuphela ngesikhathi}one{Ungabelana kuphela ngoxhumana nabo abangu-# ngesikhathi}other{Ungabelana kuphela ngoxhumana nabo abangu-# ngesikhathi}}"</string>
+    <string name="contact_item_selected_content_description" msgid="2909197675609882501">"Okungu-%1$s kukhethiwe"</string>
+    <string name="selection_bottom_bar_clear_button_content_description" msgid="7573236319352718670">"Sula okukhethiwe"</string>
+    <string name="selection_bottom_bar_preview_button_label" msgid="2700542796344166696">"Umbukisokuqala"</string>
+    <string name="selection_bottom_bar_preview_button_content_description" msgid="3351966150932170916">"Buka kuqala oxhumana nabo abakhethiwe"</string>
+    <string name="selection_bottom_bar_back_button_label" msgid="6447375742968584743">"Emuva"</string>
+    <string name="selection_bottom_bar_done_button_label" msgid="6954303718344998674">"Kwenziwe"</string>
+    <string name="privacy_banner_description" msgid="8397685763338639247">"I-%1$s izokwazi ukufinyelela kuphela ulwazi oluvela koxhumana nabo obakhethayo"</string>
+    <string name="privacy_banner_more_details" msgid="2567058099706516908">"Imininingwane eminingi"</string>
+    <string name="privacy_banner_dismiss" msgid="3453400533805574139">"Chitha"</string>
+    <string name="title_top_bar_back_button_content_description" msgid="7162880372713819715">"Emuva"</string>
+    <string name="preview_screen_title" msgid="2852036336424026274">"Umbukisokuqala"</string>
+    <string name="preview_screen_content_description" msgid="7475368414223967934">"Umbukisokuqala woxhumana nabo abakhethiwe"</string>
+    <string name="default_calling_app_name" msgid="5345125341557406609">"Le app"</string>
+    <string name="privacy_details_menu_label" msgid="497348969731766203">"Ubumfihlo boxhumana nabo"</string>
+    <string name="no_contacts_title" msgid="9093698629001614808">"Abekho oxhumana nabo okwamanje"</string>
+    <string name="no_email_contacts_title" msgid="501276640394262467">"Akekho othintwayo onamakheli e-imeyili"</string>
+    <string name="no_phone_contacts_title" msgid="3446367223904876925">"Akekho othintwayo onezinombolo zefoni"</string>
+    <string name="no_custom_details_contacts_title" msgid="8492259954778971307">"Abekho oxhumana nabo abanemininingwane edingekayo"</string>
+    <string name="no_contacts_description" msgid="2146615362021064099">"Oxhumana nabo obasungulayo noma obangenisa kudivayisi yakho bazovela lapha"</string>
+    <string name="no_results_found" msgid="8513853958245248109">"Akunamiphumela etholakele"</string>
+    <string name="no_results_found_description" msgid="3316948006890920245">"Zama ukusesha ngesipelingi esihlukile"</string>
+    <string name="user_type_personal" msgid="45376141973820399">"Okomuntu siqu"</string>
+    <string name="user_type_unknown_label" msgid="7034460972310129198">"Umsebenzisi Ongaziwa"</string>
+    <string name="picker_work_profile_paused_title" msgid="1406097130222928887">"Ama-app omsebenzi amisiwe"</string>
+    <string name="picker_work_profile_paused_msg" msgid="3470110322422571891">"Ukuze ubuke oxhumana nabo bale phrofayela, yeka ukumisa isikhashana ama-app omsebenzi bese uzama futhi"</string>
+    <string name="picker_profile_blocked_admin_title" msgid="120810913376185332">"Ukufinyelela kuvinjwe umphathi wakho we-IT"</string>
+    <string name="picker_profile_blocked_admin_msg" msgid="3792456887042138155">"Xhumana nabo uma unanoma yimiphi imibuzo"</string>
+</resources>

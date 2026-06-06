@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+/**
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="contacts_picker_app_label" msgid="843637349782778381">"தொடர்புகள் தேர்வுக் கருவி"</string>
+    <string name="contacts_picker_chooser_activity_title" msgid="2187765291094588596">"தொடர்புகள் தேர்வுக் கருவி"</string>
+    <string name="contacts_picker_chooser_activity_no_app_can_handle_action" msgid="5179706900892295633">"இந்தச் செயல்பாட்டிற்கு ஆப்ஸ் எதுவும் இல்லை."</string>
+    <string name="contacts_picker_top_bar_search_placeholder_hint" msgid="327380354282823462">"தேடல்"</string>
+    <string name="contacts_picker_search_expanded_hint" msgid="5748895040745140240">"உங்கள் தொடர்புகளைத் தேடுங்கள்"</string>
+    <string name="contacts_picker_top_bar_search_icon_content_description" msgid="176636737534343950">"தேடல்"</string>
+    <string name="contacts_picker_top_bar_search_clear_text_content_description" msgid="5304568529121015922">"தேடல் வார்த்தைகளை அழிக்கும்"</string>
+    <string name="contacts_picker_top_bar_search_arrow_back_content_description" msgid="5352118000652542537">"தேடலை மூடும்"</string>
+    <string name="contacts_picker_top_bar_more_options_content_description" msgid="3631455099077689243">"கூடுதல் விருப்பங்கள்"</string>
+    <string name="contacts_picker_favorites_header" msgid="8832599911501712849">"பிடித்தவை"</string>
+    <string name="favorites_header_icon_content_description" msgid="7094941017377292492">"நட்சத்திர ஐகான்"</string>
+    <string name="emoji_header_icon_content_description" msgid="2926727446702186759">"புன்னகை ஐகான்"</string>
+    <string name="profile_switcher_content_description" msgid="4180951376809274279">"சுயவிவரத்தை மாற்றும்"</string>
+    <string name="scrubber_handle_content_description" msgid="1435669253806161568">"விரைவாக ஸ்க்ரோல் செய்வதற்கான ஹேண்டில்"</string>
+    <string name="contact_avatar_profile_picture_content_description" msgid="4077599609642932184">"தொடர்பின் சுயவிவரப் படம்"</string>
+    <string name="contact_avatar_initial_content_description" msgid="8441303818086750337">"தொடர்பின் முதல் எழுத்து"</string>
+    <string name="no_name_placeholder" msgid="491336212594465933">"(பெயர் இல்லை)"</string>
+    <string name="contact_item_expand_button_content_description" msgid="6128012837692026993">"விரிவாக்கும்"</string>
+    <string name="contact_item_collapse_button_content_description" msgid="6742731080975214281">"சுருக்கும்"</string>
+    <string name="contact_item_phone_icon_content_description" msgid="8117150273224121391">"ஃபோன்"</string>
+    <string name="contact_item_email_icon_content_description" msgid="286900034009619231">"மின்னஞ்சல்"</string>
+    <string name="a11y_select_all" msgid="7721156399480254682">"எல்லாவற்றையும் தேர்ந்தெடுக்கும்"</string>
+    <string name="a11y_deselect_all" msgid="6535215299362628830">"எல்லாவற்றையும் தேர்வுநீக்கும்"</string>
+    <string name="contact_item_emails_count" msgid="2351800816629653553">"{count,plural, =1{# ஈமெயில் முகவரி}other{# ஈமெயில் முகவரிகள்}}"</string>
+    <string name="contact_item_phones_count" msgid="1433705901810867685">"{count,plural, =1{# ஃபோன் எண்}other{# ஃபோன் எண்கள்}}"</string>
+    <string name="contact_item_emails_selected_count" msgid="5996362003818614724">"{total_count,plural, =1{# ஈமெயிலில் {selected_count}}other{# ஈமெயில்களில் {selected_count}}}"</string>
+    <string name="contact_item_phones_selected_count" msgid="4762497214231618256">"{total_count,plural, =1{# ஃபோன் எண்ணில் {selected_count}}other{# ஃபோன் எண்களில் {selected_count}}}"</string>
+    <string name="contacts_selection_limit_reached_message" msgid="4501460255611012354">"{count,plural, =1{ஒரு நேரத்தில் # தொடர்பை மட்டுமே பகிர முடியும்}other{ஒரு நேரத்தில் # தொடர்புகளை மட்டுமே பகிர முடியும்}}"</string>
+    <string name="contact_item_selected_content_description" msgid="2909197675609882501">"%1$s தேர்ந்தெடுக்கப்பட்டுள்ளது"</string>
+    <string name="selection_bottom_bar_clear_button_content_description" msgid="7573236319352718670">"தேர்ந்தெடுத்தவற்றை அழிக்கும்"</string>
+    <string name="selection_bottom_bar_preview_button_label" msgid="2700542796344166696">"மாதிரிக்காட்சி"</string>
+    <string name="selection_bottom_bar_preview_button_content_description" msgid="3351966150932170916">"தேர்ந்தெடுக்கப்பட்ட தொடர்புகளின் மாதிரிக்காட்சியைக் காட்டும்"</string>
+    <string name="selection_bottom_bar_back_button_label" msgid="6447375742968584743">"பின்செல்"</string>
+    <string name="selection_bottom_bar_done_button_label" msgid="6954303718344998674">"முடிந்தது"</string>
+    <string name="privacy_banner_description" msgid="8397685763338639247">"நீங்கள் தேர்ந்தெடுக்கும் தொடர்புகளின் தகவல்களை மட்டுமே %1$s அணுக முடியும்"</string>
+    <string name="privacy_banner_more_details" msgid="2567058099706516908">"கூடுதல் விவரங்கள்"</string>
+    <string name="privacy_banner_dismiss" msgid="3453400533805574139">"நிராகரி"</string>
+    <string name="title_top_bar_back_button_content_description" msgid="7162880372713819715">"பின்செல்லும்"</string>
+    <string name="preview_screen_title" msgid="2852036336424026274">"மாதிரிக்காட்சி"</string>
+    <string name="preview_screen_content_description" msgid="7475368414223967934">"தேர்ந்தெடுக்கப்பட்ட தொடர்புகளின் மாதிரிக்காட்சி"</string>
+    <string name="default_calling_app_name" msgid="5345125341557406609">"இந்த ஆப்ஸ்"</string>
+    <string name="privacy_details_menu_label" msgid="497348969731766203">"உங்கள் தொடர்புகளின் தனியுரிமை"</string>
+    <string name="no_contacts_title" msgid="9093698629001614808">"தொடர்புகள் எதுவும் இல்லை"</string>
+    <string name="no_email_contacts_title" msgid="501276640394262467">"ஈமெயில் முகவரிகளுடன் தொடர்புகள் இல்லை"</string>
+    <string name="no_phone_contacts_title" msgid="3446367223904876925">"ஃபோன் எண்களுடன் தொடர்புகள் இல்லை"</string>
+    <string name="no_custom_details_contacts_title" msgid="8492259954778971307">"தேவையான தகவல்களுடன் தொடர்புகள் இல்லை"</string>
+    <string name="no_contacts_description" msgid="2146615362021064099">"உங்கள் சாதனத்தில் நீங்கள் உருவாக்கும் அல்லது இம்போர்ட் செய்யும் தொடர்புகள் இங்கே காட்டப்படும்"</string>
+    <string name="no_results_found" msgid="8513853958245248109">"முடிவுகள் எதுவுமில்லை"</string>
+    <string name="no_results_found_description" msgid="3316948006890920245">"வேறு எழுத்துக்கூட்டலைப் பயன்படுத்தித் தேடிப் பாருங்கள்"</string>
+    <string name="user_type_personal" msgid="45376141973820399">"தனிப்பட்டது"</string>
+    <string name="user_type_unknown_label" msgid="7034460972310129198">"தெரியாத பயனர்"</string>
+    <string name="picker_work_profile_paused_title" msgid="1406097130222928887">"பணி ஆப்ஸ் இடைநிறுத்தப்பட்டுள்ளன"</string>
+    <string name="picker_work_profile_paused_msg" msgid="3470110322422571891">"இந்தச் சுயவிவரத்திற்கான தொடர்புகளைப் பார்க்க, பணி ஆப்ஸை மீண்டும் தொடங்கிவிட்டு முயலவும்"</string>
+    <string name="picker_profile_blocked_admin_title" msgid="120810913376185332">"உங்கள் IT நிர்வாகி அணுகலைத் தடுத்துள்ளார்"</string>
+    <string name="picker_profile_blocked_admin_msg" msgid="3792456887042138155">"ஏதேனும் கேள்விகள் இருந்தால் அவர்களைத் தொடர்புகொள்ளுங்கள்"</string>
+</resources>

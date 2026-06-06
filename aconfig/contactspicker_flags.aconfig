@@ -1,0 +1,29 @@
+package: "com.android.contactspicker"
+container: "system"
+
+flag {
+    name: "enable_action_pick_takeover_in_droidfood"
+    namespace: "profile_experiences"
+    description: "Enables the system contacts picker to always handle the ACTION_PICK for contacts"
+    bug: "459413010"
+}
+
+flag {
+    name: "pause_image_loading_during_fast_scrolling"
+    namespace: "profile_experiences"
+    description: "Pauses Glide image loading while the scrubber is being used to mitigate memory spikes and restrict binder calls to CP2"
+    bug: "477822657"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+    name: "deduplicate_phone_numbers"
+    namespace: "profile_experiences"
+    description: "Deduplicates phone numbers returned by CP2"
+    bug: "504715577"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
