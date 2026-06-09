@@ -1060,6 +1060,70 @@ class ContactItemTest {
         assertRowClickLabel(contact.displayName, null)
     }
 
+    @Test
+    @RequiresFlagsEnabled(
+        com.android.contactspicker.Flags.FLAG_PAUSE_IMAGE_LOADING_DURING_FAST_SCROLLING
+    )
+    fun contactItem_whenShouldLoadImageReturnsTrue_showsImage() {
+        val contact =
+            ContactTestDataFactory.GENERIC_PHONE_CONTACT.copy(
+                profilePictureUri = "content://fake/uri"
+            )
+        composeTestRule.setContent {
+            ContactItem(
+                contact = contact,
+                position = ItemPosition.ONLY,
+                selectedEntries = emptySet(),
+                isMultiSelectEnabled = true,
+                isSearchMode = false,
+                onToggleContactSelection = {},
+                onToggleEntrySelection = { _, _ -> },
+                shouldLoadImage = { true },
+            )
+        }
+
+        composeTestRule
+            .onNodeWithContentDescription(
+                context.getString(R.string.contact_avatar_profile_picture_content_description),
+                useUnmergedTree = true,
+            )
+            .assertIsDisplayed()
+        val initial = contact.displayName.first().toString()
+        composeTestRule.onNodeWithText(initial).assertDoesNotExist()
+    }
+
+    @Test
+    @RequiresFlagsEnabled(
+        com.android.contactspicker.Flags.FLAG_PAUSE_IMAGE_LOADING_DURING_FAST_SCROLLING
+    )
+    fun contactItem_whenShouldLoadImageReturnsFalse_showsInitials() {
+        val contact =
+            ContactTestDataFactory.GENERIC_PHONE_CONTACT.copy(
+                profilePictureUri = "content://fake/uri"
+            )
+        composeTestRule.setContent {
+            ContactItem(
+                contact = contact,
+                position = ItemPosition.ONLY,
+                selectedEntries = emptySet(),
+                isMultiSelectEnabled = true,
+                isSearchMode = false,
+                onToggleContactSelection = {},
+                onToggleEntrySelection = { _, _ -> },
+                shouldLoadImage = { false },
+            )
+        }
+
+        val initial = contact.displayName.first().toString()
+        composeTestRule.onNodeWithText(initial, useUnmergedTree = true).assertIsDisplayed()
+        composeTestRule
+            .onNodeWithContentDescription(
+                context.getString(R.string.contact_avatar_profile_picture_content_description),
+                useUnmergedTree = true,
+            )
+            .assertDoesNotExist()
+    }
+
     private fun createContactItemWithEmptySelection(contact: Contact) {
         createContactItem(contact, emptySet())
     }
