@@ -35,7 +35,6 @@ android_library {
     platform_apis: true,
     srcs: [
         "src/**/*.kt",
-        ":statslog-contactspicker-java-gen",
     ],
     resource_dirs: ["res"],
     static_libs: [
@@ -56,6 +55,7 @@ android_library {
         "glide-disklrucache-prebuilt",
         "glide-compose-prebuilt",
         "hilt_android",
+        "statslog-contactspicker",
     ],
     plugins: [
         "androidx.room_room-compiler-plugin",
@@ -79,10 +79,10 @@ java_aconfig_library {
     aconfig_declarations: "contactspicker_aconfig_flags",
 }
 
-genrule {
-    name: "statslog-contactspicker-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module contactspicker" +
-        " --javaPackage com.android.contactspicker --javaClass ContactsPickerStatsLog",
-    out: ["com/android/contactspicker/logging/ContactsPickerStatsLog.java"],
+java_stats_log_library {
+    name: "statslog-contactspicker",
+    module_name: "contactspicker",
+    package_name: "com.android.contactspicker",
+    class_name: "ContactsPickerStatsLog",
+    sdk_version: "system_current",
 }
