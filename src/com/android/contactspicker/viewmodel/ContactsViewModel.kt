@@ -833,6 +833,10 @@ constructor(
 
     private fun navigateToPrivacyDetails() {
         val currentState = _uiState.value
+        if (currentState is ContactsListState.NoResults) {
+            // Don't show the privacy banner if profile has no contacts
+            return
+        }
         require(currentState is ContactsListState.Success) {
             "onPrivacyDetailsClicked called from unexpected state: $currentState"
         }
