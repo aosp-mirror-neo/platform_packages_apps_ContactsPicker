@@ -1727,6 +1727,28 @@ class ContactsViewModelTest {
         }
 
     @Test
+    fun onPrivacyDetailsOverflowMenuClicked_fromNoContactsState_doesNothing() = runTest {
+        initializeViewModelForActionPickContacts(emptyList(), listOf(Phone.CONTENT_ITEM_TYPE))
+        assertThat(viewModel.uiState.value is ContactsListState.NoResults).isTrue()
+
+        viewModel.onPrivacyDetailsOverflowMenuClicked()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertThat(viewModel.uiState.value is ContactsListState.NoResults).isTrue()
+    }
+
+    @Test
+    fun onPrivacyDetailsBannerClicked_fromNoContactsState_doesNothing() = runTest {
+        initializeViewModelForActionPickContacts(emptyList(), listOf(Phone.CONTENT_ITEM_TYPE))
+        assertThat(viewModel.uiState.value is ContactsListState.NoResults).isTrue()
+
+        viewModel.onPrivacyDetailsBannerClicked()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertThat(viewModel.uiState.value is ContactsListState.NoResults).isTrue()
+    }
+
+    @Test
     fun onBackFromPrivacyDetails_revertsToPreviousState() = runTest {
         val contact = ContactTestDataFactory.GENERIC_DISPLAY_NAME_CONTACT
         initializeViewModelForLegacyActionPick(listOf(contact))
