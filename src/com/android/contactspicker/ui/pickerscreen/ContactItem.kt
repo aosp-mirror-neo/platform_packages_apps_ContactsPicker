@@ -159,6 +159,7 @@ fun ContactItem(
     selectedEntries: Set<Long>?,
     isMultiSelectEnabled: Boolean,
     isSearchMode: Boolean,
+    shouldLoadImage: () -> Boolean = { true },
     onToggleContactSelection: (Contact) -> Unit,
     onToggleEntrySelection: (Long, Long) -> Unit,
 ) {
@@ -257,6 +258,7 @@ fun ContactItem(
                     modifier = Modifier.clearAndSetSemantics {},
                     contact = contact,
                     isSelected = isSelected,
+                    shouldLoadImage = shouldLoadImage,
                     onClick = onAvatarClick,
                 )
                 Column(modifier = Modifier.weight(1f)) {
@@ -441,6 +443,7 @@ private fun SelectableAvatar(
     modifier: Modifier,
     contact: Contact,
     isSelected: Boolean,
+    shouldLoadImage: () -> Boolean = { true },
     onClick: (() -> Unit)?,
 ) {
     val spatialFastSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
@@ -458,6 +461,7 @@ private fun SelectableAvatar(
                 displayName = contact.displayName,
                 lookupKey = contact.lookupKey,
                 profilePictureUri = contact.profilePictureUri,
+                shouldLoadImage = shouldLoadImage,
             )
         }
         AnimatedVisibility(

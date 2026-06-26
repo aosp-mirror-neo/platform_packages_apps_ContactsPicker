@@ -34,11 +34,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.android.contactspicker.Flags
 import com.android.contactspicker.R
 import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
 import com.bumptech.glide.integration.compose.GlideImage
@@ -56,12 +58,89 @@ internal const val AVATAR_FALLBACK_PERSON_ICON_TEST_TAG = "avatar_fallback_perso
  */
 @OptIn(ExperimentalGlideComposeApi::class)
 @Composable
-fun Avatar(displayName: String, lookupKey: String, profilePictureUri: String?) {
+fun Avatar(
+    displayName: String,
+    lookupKey: String,
+    profilePictureUri: String?,
+    shouldLoadImage: () -> Boolean = { true },
+) {
+    if (Flags.pauseImageLoadingDuringFastScrolling()) {
+        LazyLoadingAvatar(
+            displayName = displayName,
+            lookupKey = lookupKey,
+            profilePictureUri = profilePictureUri,
+            shouldLoadImage = shouldLoadImage,
+        )
+    } else {
+        EagerLoadingAvatar(
+            displayName = displayName,
+            lookupKey = lookupKey,
+            profilePictureUri = profilePictureUri,
+        )
+    }
+}
+
+@OptIn(ExperimentalGlideComposeApi::class)
+@Composable
+private fun LazyLoadingAvatar(
+    displayName: String,
+    lookupKey: String,
+    profilePictureUri: String?,
+    shouldLoadImage: () -> Boolean,
+) {
+    val (backgroundColor, foregroundColor) = rememberAvatarColors(lookupKey)
+    val initialContentDescription =
+        stringResource(R.string.contact_avatar_initial_content_description)
+
+    val hasProfilePic = !profilePictureUri.isNullOrBlank()
+    val shouldLoad = shouldLoadImage()
+
     Box(
         modifier =
             Modifier.size(AVATAR_SIZE.dp)
                 .clip(CircleShape) // Clip the whole container
                 .testTag(AVATAR_TEST_TAG),
+        contentAlignment = Alignment.Center,
+    ) {
+        val initialsModifier = Modifier.fillMaxSize().background(backgroundColor)
+        val finalInitialsModifier =
+            if (hasProfilePic && shouldLoad) {
+                initialsModifier.clearAndSetSemantics {}
+            } else {
+                initialsModifier.semantics { contentDescription = initialContentDescription }
+            }
+        Box(modifier = finalInitialsModifier, contentAlignment = Alignment.Center) {
+            InitialsOrPersonIcon(displayName, foregroundColor)
+        }
+
+        if (hasProfilePic) {
+            GlideImage(
+                model = Uri.parse(profilePictureUri),
+                contentDescription =
+                    if (shouldLoad) {
+                        stringResource(R.string.contact_avatar_profile_picture_content_description)
+                    } else {
+                        null
+                    },
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+                requestBuilderTransform = { request ->
+                    if (!shouldLoad) {
+                        request.onlyRetrieveFromCache(true)
+                    } else {
+                        request
+                    }
+                },
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalGlideComposeApi::class)
+@Composable
+private fun EagerLoadingAvatar(displayName: String, lookupKey: String, profilePictureUri: String?) {
+    Box(
+        modifier = Modifier.size(AVATAR_SIZE.dp).clip(CircleShape).testTag(AVATAR_TEST_TAG),
         contentAlignment = Alignment.Center,
     ) {
         if (!profilePictureUri.isNullOrBlank()) {
@@ -73,17 +152,7 @@ fun Avatar(displayName: String, lookupKey: String, profilePictureUri: String?) {
                 contentScale = ContentScale.Crop,
             )
         } else {
-            // Determine the stable color index based on the lookup key
-            val isDark = isSystemInDarkTheme()
-            val colorIndex =
-                remember(lookupKey) {
-                    (lookupKey.hashCode() and 0x7FFFFFFF) % LIGHT_BG_PALETTE.size
-                }
-            val backgroundColor =
-                if (isDark) DARK_BG_PALETTE[colorIndex] else LIGHT_BG_PALETTE[colorIndex]
-            val foregroundColor =
-                if (isDark) DARK_TEXT_PALETTE[colorIndex] else LIGHT_TEXT_PALETTE[colorIndex]
-            // Fallback to initials / person icon
+            val (backgroundColor, foregroundColor) = rememberAvatarColors(lookupKey)
             val initialContentDescription =
                 stringResource(R.string.contact_avatar_initial_content_description)
             Box(
@@ -93,25 +162,40 @@ fun Avatar(displayName: String, lookupKey: String, profilePictureUri: String?) {
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                val firstChar = displayName.firstOrNull()
-                if (firstChar?.isLetter() == true) {
-                    Text(
-                        text = firstChar.uppercase(),
-                        color = foregroundColor,
-                        fontSize = 24.sp,
-                        textAlign = TextAlign.Center,
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_person_silhouette),
-                        contentDescription = null,
-                        modifier =
-                            Modifier.fillMaxSize().testTag(AVATAR_FALLBACK_PERSON_ICON_TEST_TAG),
-                        tint = foregroundColor,
-                    )
-                }
+                InitialsOrPersonIcon(displayName, foregroundColor)
             }
         }
+    }
+}
+
+@Composable
+private fun rememberAvatarColors(lookupKey: String): Pair<Color, Color> {
+    val isDark = isSystemInDarkTheme()
+    val colorIndex =
+        remember(lookupKey) { (lookupKey.hashCode() and 0x7FFFFFFF) % LIGHT_BG_PALETTE.size }
+    val backgroundColor = if (isDark) DARK_BG_PALETTE[colorIndex] else LIGHT_BG_PALETTE[colorIndex]
+    val foregroundColor =
+        if (isDark) DARK_TEXT_PALETTE[colorIndex] else LIGHT_TEXT_PALETTE[colorIndex]
+    return Pair(backgroundColor, foregroundColor)
+}
+
+@Composable
+private fun InitialsOrPersonIcon(displayName: String, foregroundColor: Color) {
+    val firstChar = displayName.firstOrNull()
+    if (firstChar?.isLetter() == true) {
+        Text(
+            text = firstChar.uppercase(),
+            color = foregroundColor,
+            fontSize = 24.sp,
+            textAlign = TextAlign.Center,
+        )
+    } else {
+        Icon(
+            painter = painterResource(id = R.drawable.ic_person_silhouette),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize().testTag(AVATAR_FALLBACK_PERSON_ICON_TEST_TAG),
+            tint = foregroundColor,
+        )
     }
 }
 

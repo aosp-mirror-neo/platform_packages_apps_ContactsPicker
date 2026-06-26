@@ -173,6 +173,21 @@ object ContactTestDataFactory {
         }
     }
 
+    /** Generates a list of [DisplayNameContact]s with fake profile picture URIs for testing. */
+    fun createContactListWithProfilePictures(
+        count: Int,
+        namePrefix: String = "Contact",
+    ): List<Contact> {
+        return (0 until count).map {
+            val id = (it + 1).toLong()
+            createDisplayNameContact(
+                id = id,
+                displayName = "$namePrefix $id",
+                profilePictureUri = "content://fake/uri/$id",
+            )
+        }
+    }
+
     fun groupContactsForTest(contacts: List<Contact>): Map<SectionKey, List<Contact>> {
         val metadata = createContactGroupingMetadataForTest(contacts)
         return ContactsGrouper(contacts, metadata).availableContactsGroups

@@ -34,6 +34,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -41,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.android.contactspicker.Flags
 import com.android.contactspicker.data.model.Contact
 import com.android.contactspicker.data.model.ContactsSelection
 import com.android.contactspicker.data.model.SectionKey
@@ -51,10 +53,12 @@ import com.android.contactspicker.ui.scrubber.ScrubberController
 import com.android.contactspicker.ui.scrubber.ScrubberLabel
 import com.android.contactspicker.ui.scrubber.rememberScrubberController
 import kotlin.math.absoluteValue
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 
 const val CONTACTS_LIST_TEST_TAG = "contacts_list"
 const val MIN_CONTACTS_COUNT_FOR_SCRUBBER_ACTIVATION = 50
+internal const val SCRUBBER_STOP_IMAGE_LOAD_DELAY_MS = 200L
 
 // SelectionBottomBar height (56dp) + bottom padding above nav bar (8dp)
 private val SELECTION_BAR_VISIBLE_HEIGHT = 64.dp
@@ -110,6 +114,21 @@ fun ContactsPickerBody(
             true
         }
 
+    val shouldLoadImagesState =
+        produceState(initialValue = true, scrubberController) {
+            if (Flags.pauseImageLoadingDuringFastScrolling()) {
+                snapshotFlow { scrubberController.scrubberState.isDragging }
+                    .collectLatest { isDragging ->
+                        if (isDragging) {
+                            value = false
+                        } else {
+                            delay(SCRUBBER_STOP_IMAGE_LOAD_DELAY_MS)
+                            value = true
+                        }
+                    }
+            }
+        }
+
     Box(modifier = Modifier.fillMaxWidth()) {
         ContactsList(
             listState = listState,
@@ -121,6 +140,7 @@ fun ContactsPickerBody(
             onPrivacyBannerDismissRequest = onPrivacyBannerDismissRequest,
             selectedContacts = selectedContacts,
             isMultiSelectEnabled = isMultiSelectEnabled,
+            shouldLoadImage = { shouldLoadImagesState.value },
             onToggleContactSelection = onToggleContactSelection,
             onToggleEntrySelection = onToggleEntrySelection,
         )
@@ -155,6 +175,7 @@ private fun ContactsList(
     onPrivacyBannerDismissRequest: () -> Unit,
     selectedContacts: ContactsSelection,
     isMultiSelectEnabled: Boolean,
+    shouldLoadImage: () -> Boolean = { true },
     onToggleContactSelection: (Contact, SelectionSource) -> Unit,
     onToggleEntrySelection: (Long, Long, SelectionSource) -> Unit,
 ) {
@@ -232,6 +253,7 @@ private fun ContactsList(
                         selectedEntries = selectedContacts[contact.id],
                         isMultiSelectEnabled = isMultiSelectEnabled,
                         isSearchMode = false,
+                        shouldLoadImage = shouldLoadImage,
                         onToggleContactSelection = { c ->
                             onToggleContactSelection(c, currentSource)
                         },

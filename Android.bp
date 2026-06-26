@@ -54,11 +54,13 @@ android_library {
         "glide-gifdecoder-prebuilt",
         "glide-disklrucache-prebuilt",
         "glide-compose-prebuilt",
+        "glide-annotation-and-compiler-prebuilt",
         "hilt_android",
         "statslog-contactspicker",
     ],
     plugins: [
         "androidx.room_room-compiler-plugin",
+        "glide-annotation-processor",
     ],
     flags_packages: [
         "android.content.flags-aconfig",

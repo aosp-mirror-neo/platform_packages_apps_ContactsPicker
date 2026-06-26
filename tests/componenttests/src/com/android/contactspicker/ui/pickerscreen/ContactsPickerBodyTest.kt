@@ -18,6 +18,7 @@ package com.android.contactspicker.ui.pickerscreen
 
 import android.content.Context
 import android.content.flags.Flags
+import android.platform.test.annotations.RequiresFlagsDisabled
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.CheckFlagsRule
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
@@ -32,6 +33,7 @@ import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -602,5 +604,117 @@ class ContactsPickerBodyTest {
         // Wait for the scroll animation to finish and for the
         // AnimatedScrubber's fade-in animation to complete.
         composeTestRule.waitForIdle()
+    }
+
+    @Test
+    @RequiresFlagsEnabled(
+        com.android.contactspicker.Flags.FLAG_PAUSE_IMAGE_LOADING_DURING_FAST_SCROLLING
+    )
+    fun shouldLoadImages_isInitiallyTrue_whenNotDragging() {
+        setupContactsWithProfilePictures()
+        // Wake up scrubber handle
+        performListScroll()
+        // Initially, images should be loading for all contacts.
+        assertOnlyProfilePicturesAreDisplayed()
+    }
+
+    @Test
+    @RequiresFlagsEnabled(
+        com.android.contactspicker.Flags.FLAG_PAUSE_IMAGE_LOADING_DURING_FAST_SCROLLING
+    )
+    fun shouldLoadImages_isFalse_duringScrubberDrag() {
+        setupContactsWithProfilePictures()
+        // Wake up scrubber handle
+        performListScroll()
+        // Drag the scrubber handle and hold it
+        performScrubberDrag(yDelta = 200f, release = false)
+        // During drag, shouldLoadImage is false, so it should show initials for all contacts.
+        assertOnlyInitialsAreDisplayed()
+    }
+
+    @Test
+    @RequiresFlagsEnabled(
+        com.android.contactspicker.Flags.FLAG_PAUSE_IMAGE_LOADING_DURING_FAST_SCROLLING
+    )
+    fun shouldLoadImages_resumesLoading_afterDelayFollowingScrubberRelease() {
+        setupContactsWithProfilePictures()
+        // Wake up scrubber handle.
+        performListScroll()
+        // Start a drag and hold it to ensure initials are shown.
+        performScrubberDrag(yDelta = 200f, release = false)
+        composeTestRule.waitForIdle()
+        assertOnlyInitialsAreDisplayed()
+
+        // Now precisely control timing for the post-release delay check.
+        composeTestRule.mainClock.autoAdvance = false
+
+        // Release the drag or move thumb away from scrubber handle.
+        composeTestRule.onNodeWithTag(SCRUBBER_HANDLE_TEST_TAG).performTouchInput { up() }
+
+        // Advance a small amount to let the 'up' event and state changes propagate,
+        // but less than the [SCRUBBER_STOP_IMAGE_LOAD_DELAY_MS] delay.
+        composeTestRule.mainClock.advanceTimeBy(SCRUBBER_STOP_IMAGE_LOAD_DELAY_MS / 2)
+        composeTestRule.waitForIdle()
+
+        // It should still show initials due to the delay.
+        assertOnlyInitialsAreDisplayed()
+
+        // Advance time past the remainder of the delay.
+        composeTestRule.mainClock.advanceTimeBy(SCRUBBER_STOP_IMAGE_LOAD_DELAY_MS)
+        composeTestRule.waitForIdle()
+
+        // Now it should show the profile picture for all contacts.
+        assertOnlyProfilePicturesAreDisplayed()
+    }
+
+    @Test
+    @RequiresFlagsDisabled(
+        com.android.contactspicker.Flags.FLAG_PAUSE_IMAGE_LOADING_DURING_FAST_SCROLLING
+    )
+    fun shouldLoadImages_isTrue_duringScrubberDrag_whenFlagDisabled() {
+        setupContactsWithProfilePictures()
+        // Wake up scrubber handle
+        performListScroll()
+        // Drag the scrubber handle and hold it
+        performScrubberDrag(yDelta = 200f, release = false)
+        assertOnlyProfilePicturesAreDisplayed()
+    }
+
+    private fun setupContactsWithProfilePictures() {
+        val contacts =
+            ContactTestDataFactory.createContactListWithProfilePictures(
+                MIN_CONTACTS_COUNT_FOR_SCRUBBER_ACTIVATION
+            )
+        setContentWithContactsPickerBody(contacts)
+    }
+
+    private fun assertOnlyProfilePicturesAreDisplayed() {
+        val profilePicContentDesc =
+            context.getString(R.string.contact_avatar_profile_picture_content_description)
+        val initialsContentDesc =
+            context.getString(R.string.contact_avatar_initial_content_description)
+
+        composeTestRule
+            .onAllNodesWithContentDescription(profilePicContentDesc, useUnmergedTree = true)
+            .onFirst()
+            .assertExists()
+        composeTestRule
+            .onAllNodesWithContentDescription(initialsContentDesc, useUnmergedTree = true)
+            .assertCountEquals(0)
+    }
+
+    private fun assertOnlyInitialsAreDisplayed() {
+        val profilePicContentDesc =
+            context.getString(R.string.contact_avatar_profile_picture_content_description)
+        val initialsContentDesc =
+            context.getString(R.string.contact_avatar_initial_content_description)
+
+        composeTestRule
+            .onAllNodesWithContentDescription(initialsContentDesc, useUnmergedTree = true)
+            .onFirst()
+            .assertExists()
+        composeTestRule
+            .onAllNodesWithContentDescription(profilePicContentDesc, useUnmergedTree = true)
+            .assertCountEquals(0)
     }
 }

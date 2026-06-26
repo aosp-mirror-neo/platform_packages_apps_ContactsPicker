@@ -18,6 +18,7 @@ package com.android.contactspicker.ui.components
 
 import android.content.Context
 import android.content.flags.Flags
+import android.platform.test.annotations.RequiresFlagsDisabled
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.CheckFlagsRule
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
@@ -179,5 +180,65 @@ class AvatarTest {
         composeTestRule.onNodeWithContentDescription(initialsContentDesc).assertExists()
         composeTestRule.onNodeWithText("A").assertDoesNotExist()
         composeTestRule.onNodeWithContentDescription(profilePicContentDesc).assertDoesNotExist()
+    }
+
+    @Test
+    @RequiresFlagsEnabled(
+        com.android.contactspicker.Flags.FLAG_PAUSE_IMAGE_LOADING_DURING_FAST_SCROLLING
+    )
+    fun avatar_whenProfilePictureUriExistsAndShouldNotLoadImage_showsFallback_flagEnabled() {
+        val fakeUri = "content://fake/uri/123"
+        composeTestRule.setContent {
+            Avatar(
+                displayName = "Alice Wonderland",
+                lookupKey = "lookupKey",
+                profilePictureUri = fakeUri,
+                shouldLoadImage = { false },
+            )
+        }
+
+        // Profile picture description should not exist because shouldLoadImage is false
+        composeTestRule.onNodeWithContentDescription(profilePicContentDesc).assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription(initialsContentDesc).assertExists()
+    }
+
+    @Test
+    @RequiresFlagsDisabled(
+        com.android.contactspicker.Flags.FLAG_PAUSE_IMAGE_LOADING_DURING_FAST_SCROLLING
+    )
+    fun avatar_whenProfilePictureUriExistsAndShouldNotLoadImage_showsImage_flagDisabled() {
+        val fakeUri = "content://fake/uri/123"
+        composeTestRule.setContent {
+            Avatar(
+                displayName = "Alice Wonderland",
+                lookupKey = "lookupKey",
+                profilePictureUri = fakeUri,
+                shouldLoadImage = { false },
+            )
+        }
+
+        // Profile picture description should exist because flag is disabled
+        composeTestRule.onNodeWithContentDescription(profilePicContentDesc).assertExists()
+        composeTestRule.onNodeWithContentDescription(initialsContentDesc).assertDoesNotExist()
+    }
+
+    @Test
+    @RequiresFlagsEnabled(
+        com.android.contactspicker.Flags.FLAG_PAUSE_IMAGE_LOADING_DURING_FAST_SCROLLING
+    )
+    fun avatar_whenProfilePictureUriExistsAndShouldLoadImage_showsImage_flagEnabled() {
+        val fakeUri = "content://fake/uri/123"
+        composeTestRule.setContent {
+            Avatar(
+                displayName = "Alice Wonderland",
+                lookupKey = "lookupKey",
+                profilePictureUri = fakeUri,
+                shouldLoadImage = { true },
+            )
+        }
+
+        // Profile picture description should exist because shouldLoadImage is true
+        composeTestRule.onNodeWithContentDescription(profilePicContentDesc).assertExists()
+        composeTestRule.onNodeWithContentDescription(initialsContentDesc).assertDoesNotExist()
     }
 }
