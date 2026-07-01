@@ -39,7 +39,7 @@ import androidx.collection.mutableLongObjectMapOf
 import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.android.bedstead.nene.TestApis
+
 import com.android.contactspicker.R
 import com.android.contactspicker.config.ContactsQueryMode
 import com.android.contactspicker.data.model.DisplayNameContact
@@ -101,9 +101,7 @@ class ContactsRepositoryImplTest {
 
     @Before
     fun setUp() {
-        TestApis.permissions()
-            .withPermission(android.Manifest.permission.INTERACT_ACROSS_USERS)
-            .use { currentUserId = ActivityManager.getCurrentUser() }
+        currentUserId = android.os.UserHandle.myUserId()
 
         val providerInfo = ProviderInfo().apply { authority = ContactsContract.AUTHORITY }
         fakeContentProvider.attachInfo(realContext, providerInfo)
