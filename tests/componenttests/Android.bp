@@ -61,4 +61,13 @@ android_test {
     test_suites: [
         "general-tests",
     ],
+    test_options: {
+        unit_test: true,
+        tradefed_options: [
+            {
+                name: "shard-count",
+                value: "4",
+            },
+        ],
+    },
 }
