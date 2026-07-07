@@ -144,22 +144,45 @@ class ContactsPickerActivity : Hilt_ContactsPickerActivity() {
     }
 
     /**
-     * Forwards the intent to a preselected preferred handler, if present.
+     * Forwards the intent to a preselected preferred handler of "always" type, if present.
      *
      * @return `true` if the intent was forwarded, `false` otherwise.
      */
     private fun forwardToPreferredActionPickHandler(targetIntent: Intent): Boolean {
-        val filters = mutableListOf<IntentFilter>()
-        val activities = mutableListOf<ComponentName>()
-        appPackageManager.getPreferredActivities(filters, activities, null)
+        // The logic in PreferredActivityHelper looks for activities that were marked
+        // as "always" in intent picker sheet, only when packageName is passed
+        // in appPackageManager.getPreferredActivities().
+        // To navigate around this, we first find all packages that have an activity
+        // responding to the targetIntent, then assemble filters and activities for
+        // each such package.
+        // If a filter corresponding to an activity matches against the targetIntent
+        // it refers to the preselected preference of "always" type and that activity is
+        // started.
+        var preferredActivity: Pair<IntentFilter, ComponentName>? = null
+        val candidatePackages =
+            appPackageManager
+                .queryIntentActivities(targetIntent, PackageManager.MATCH_DEFAULT_ONLY)
+                .map { it.activityInfo.packageName }
+                .filter { it != packageName }
+                .distinct()
 
-        val preferredActivity =
-            filters.zip(activities).find { (filter, _) ->
-                // Only match preferred activities within the current user's context, as reading
-                // cross-profile contacts data will anyways fail, even if the user selects a
-                // cross-profile app, due to CP2 limitation.
-                filter.match(contentResolver, targetIntent, false, TAG) > 0
+        for (candidatePackage in candidatePackages) {
+            val pkgFilters = mutableListOf<IntentFilter>()
+            val pkgActivities = mutableListOf<ComponentName>()
+            appPackageManager.getPreferredActivities(pkgFilters, pkgActivities, candidatePackage)
+
+            val matchIndex =
+                pkgFilters.indexOfFirst { filter ->
+                    // Only match preferred activities within the current user's context, as reading
+                    // cross-profile contacts data will anyways fail, even if the user selects a
+                    // cross-profile app, due to CP2 limitation.
+                    filter.match(contentResolver, targetIntent, false, TAG) > 0
+                }
+            if (matchIndex != -1) {
+                preferredActivity = pkgFilters[matchIndex] to pkgActivities[matchIndex]
+                break
             }
+        }
 
         if (preferredActivity != null) {
             val (_, component) = preferredActivity
