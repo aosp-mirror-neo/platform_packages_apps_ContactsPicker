@@ -25,8 +25,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.flags.Flags
+import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.content.pm.ResolveInfo
 import android.net.Uri
 import android.platform.test.annotations.RequiresFlagsDisabled
 import android.platform.test.annotations.RequiresFlagsEnabled
@@ -122,6 +124,7 @@ class ContactsPickerActivityTest {
             ApplicationInfo().apply { targetSdkVersion = ACTION_PICK_TAKEOVER_TARGET_SDK_THRESHOLD }
         whenever(mockPackageManager.getApplicationInfo(testPackageName, 0)).doReturn(appInfo)
         whenever(mockPackageManager.getApplicationLabel(any())).doReturn("Test App")
+        whenever(mockPackageManager.queryIntentActivities(any(), anyInt())).thenReturn(emptyList())
         whenever(mockCallingPackageProvider.get()).doReturn(testPackageName)
         baseIntent =
             Intent(context, ContactsPickerActivity::class.java).apply {
@@ -494,6 +497,16 @@ class ContactsPickerActivityTest {
             }
         whenever(mockPackageManager.getApplicationInfo(testPackageName, 0)).doReturn(appInfo)
         val preferredComponent = ComponentName(prefActivityPackageName, prefActivityName)
+        val resolveInfo =
+            ResolveInfo().apply {
+                activityInfo =
+                    ActivityInfo().apply {
+                        packageName = prefActivityPackageName
+                        name = prefActivityName
+                    }
+            }
+        whenever(mockPackageManager.queryIntentActivities(any(), anyInt()))
+            .thenReturn(listOf(resolveInfo))
         whenever(mockPackageManager.getPreferredActivities(any(), any(), anyOrNull())).thenAnswer {
             val filters = it.getArgument<MutableList<IntentFilter>>(0)
             val activities = it.getArgument<MutableList<ComponentName>>(1)
