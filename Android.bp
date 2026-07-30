@@ -64,6 +64,7 @@ android_library {
     ],
     flags_packages: [
         "android.content.flags-aconfig",
+        "android.security.flags-aconfig",
     ],
 }
 
