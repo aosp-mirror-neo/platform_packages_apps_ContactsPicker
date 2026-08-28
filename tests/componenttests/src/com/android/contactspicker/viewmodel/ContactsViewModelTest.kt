@@ -2208,8 +2208,8 @@ class ContactsViewModelTest {
         // result URIs.
         TestApis.permissions().withPermission(INTERACT_ACROSS_USERS).use {
             viewModel.onDoneClicked()
+            testDispatcher.scheduler.advanceUntilIdle()
         }
-        testDispatcher.scheduler.advanceUntilIdle()
 
         assertThat(fakeContactsPickerSessionProviderRepository.lastSourceUserId)
             .isEqualTo(selectedUserId)
@@ -2405,8 +2405,8 @@ class ContactsViewModelTest {
             // cross-profile result URIs.
             TestApis.permissions().withPermission(INTERACT_ACROSS_USERS).use {
                 viewModel.onDoneClicked()
+                testDispatcher.scheduler.advanceUntilIdle()
             }
-            testDispatcher.scheduler.advanceUntilIdle()
             return events
         } finally {
             job.cancel()
