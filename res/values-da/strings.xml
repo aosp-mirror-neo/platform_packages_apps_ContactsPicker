@@ -72,6 +72,6 @@
     <string name="user_type_unknown_label" msgid="7034460972310129198">"Ukendt bruger"</string>
     <string name="picker_work_profile_paused_title" msgid="1406097130222928887">"Arbejdsapps er sat på pause"</string>
     <string name="picker_work_profile_paused_msg" msgid="3470110322422571891">"Hvis du vil se kontakter for denne profil, skal du genoptage arbejdsapps og prøve igen"</string>
-    <string name="picker_profile_blocked_admin_title" msgid="120810913376185332">"Adgangen er blokeret af din it-administrator"</string>
+    <string name="picker_profile_blocked_admin_title" msgid="120810913376185332">"Adgangen er blokeret af din IT-administrator"</string>
     <string name="picker_profile_blocked_admin_msg" msgid="3792456887042138155">"Kontakt vedkommende, hvis du har spørgsmål"</string>
 </resources>
